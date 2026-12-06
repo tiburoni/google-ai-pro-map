@@ -8,13 +8,13 @@
 
   <!-- OpenGraph Meta Tags -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://google-ai-pro-map.vercel.app/" />
+  <meta property="og:url" content="https://ai-pro-map.vercel.app/" />
   <meta property="og:title" content="Google AI Pro: Ecosystem &amp; Builder Workflow" />
   <meta property="og:description" content="Explore all 22 Google AI Pro tools, 6 independent quota buckets, and the 6-stage handoff pipeline. Toggle what you use and share your stack." />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://google-ai-pro-map.vercel.app/" />
+  <meta name="twitter:url" content="https://ai-pro-map.vercel.app/" />
   <meta name="twitter:title" content="Google AI Pro: Ecosystem &amp; Builder Workflow" />
   <meta name="twitter:description" content="Interactive map of Google AI Pro's 22 tools, 6 quota buckets, and 6-stage builder pipeline." />
 
@@ -255,8 +255,8 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: var(--glass-card);
-      border: 1px solid var(--glass-border);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.20), rgba(99, 102, 241, 0.24));
+      border: 1px solid rgba(56, 189, 248, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -264,12 +264,27 @@
       box-shadow: var(--glass-highlight);
     }
 
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     .brand-title {
       margin: 0;
       font-size: 1.05rem;
       font-weight: 700;
       letter-spacing: -0.02em;
+      line-height: 1.2;
       color: var(--text-primary);
+    }
+
+    .brand-disclaimer {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+      line-height: 1.2;
     }
 
     .header-right {
@@ -1429,15 +1444,25 @@
       <div class="top-bar-inner">
         <div class="brand">
           <div class="brand-logo" aria-hidden="true">
-            <!-- Multi-color Google 'G' SVG Mark -->
-            <svg width="20" height="20" viewBox="0 0 24 24">
-              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.45c-.28 1.48-1.12 2.74-2.38 3.58v2.98h3.85c2.25-2.07 3.57-5.12 3.57-8.59z"/>
-              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-2.98c-1.07.72-2.45 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.28v3.08C3.25 21.29 7.31 24 12 24z"/>
-              <path fill="#FBBC05" d="M5.25 14.29A7.18 7.18 0 0 1 4.87 12c0-.79.14-1.56.38-2.29V6.63H1.28A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.28 5.37l3.97-3.08z"/>
-              <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.71 1.28 6.63l3.97 3.08c.95-2.85 3.61-4.96 6.75-4.96z"/>
+            <!-- Neutral Geometric Node-Map SVG Icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="brand-map-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#6366f1" />
+                </linearGradient>
+              </defs>
+              <path d="M6 17L12 7L18 14" stroke="url(#brand-map-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M6 17L18 14" stroke="url(#brand-map-grad)" stroke-width="1.6" stroke-dasharray="2.5 2.5" stroke-linecap="round" opacity="0.75" />
+              <circle cx="12" cy="7" r="2.75" fill="#38bdf8" />
+              <circle cx="6" cy="17" r="2.5" fill="#818cf8" />
+              <circle cx="18" cy="14" r="2.5" fill="#22d3ee" />
             </svg>
           </div>
-          <h1 class="brand-title">Google AI Pro: Ecosystem &amp; Builder Workflow</h1>
+          <div class="brand-text">
+            <h1 class="brand-title">Google AI Pro: Ecosystem &amp; Builder Workflow</h1>
+            <span class="brand-disclaimer">Unofficial Community Map &bull; Not affiliated with Google</span>
+          </div>
         </div>
 
         <div class="header-right">
@@ -1619,6 +1644,7 @@
   <footer class="site-footer">
     <div class="footer-left">
       <span class="updated-pill">Last Updated: Dec 2026</span>
+      <span>Independent community resource. Not endorsed by or affiliated with Google LLC.</span>
       <span>100% client-side — your stack saves locally in your browser.</span>
     </div>
     <a class="pr-link" href="https://github.com/tiburoni/google-ai-pro-map" target="_blank" rel="noopener noreferrer">
