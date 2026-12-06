@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google AI Pro: Ecosystem &amp; Builder Workflow</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME VARIABLES (DARK / LIGHT)
+       ========================================================================== */
+    :root {
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+      /* 5 Quota Bucket Accent Colors */
+      --q-blue: #3b82f6;
+      --q-blue-soft: rgba(59, 130, 246, 0.16);
+      --q-blue-border: rgba(59, 130, 246, 0.42);
+
+      --q-purple: #a855f7;
+      --q-purple-soft: rgba(168, 85, 247, 0.16);
+      --q-purple-border: rgba(168, 85, 247, 0.42);
+
+      --q-teal: #14b8a6;
+      --q-teal-soft: rgba(20, 184, 166, 0.16);
+      --q-teal-border: rgba(20, 184, 166, 0.42);
+
+      --q-amber: #f59e0b;
+      --q-amber-soft: rgba(245, 158, 11, 0.16);
+      --q-amber-border: rgba(245, 158, 11, 0.42);
+
+      --q-emerald: #10b981;
+      --q-emerald-soft: rgba(16, 185, 129, 0.16);
+      --q-emerald-border: rgba(16, 185, 129, 0.42);
+
+      --q-pink: #ec4899;
+      --q-pink-soft: rgba(236, 72, 153, 0.16);
+      --q-pink-border: rgba(236, 72, 153, 0.42);
+
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 9999px;
+
+      --transition-theme: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* DARK MODE (Default) */
+    [data-theme="dark"] {
+      --bg-base: #060a14;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --glass-bg: rgba(15, 23, 42, 0.56);
+      --glass-bg-strong: rgba(15, 23, 42, 0.76);
+      --glass-bg-subtle: rgba(15, 23, 42, 0.36);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-hover: rgba(255, 255, 255, 0.26);
+      --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.58), 0 4px 16px -4px rgba(0, 0, 0, 0.38);
+
+      --chip-bg: rgba(15, 23, 42, 0.68);
+      --chip-border: rgba(255, 255, 255, 0.11);
+      --divider: rgba(255, 255, 255, 0.09);
+
+      --orb-1: rgba(59, 130, 246, 0.34);
+      --orb-2: rgba(168, 85, 247, 0.30);
+      --orb-3: rgba(20, 184, 166, 0.24);
+      --orb-4: rgba(16, 185, 129, 0.22);
+      --orb-5: rgba(245, 158, 11, 0.20);
+
+      --q-blue-text: #93c5fd;
+      --q-purple-text: #d8b4fe;
+      --q-teal-text: #5eead4;
+      --q-amber-text: #fcd34d;
+      --q-emerald-text: #6ee7b7;
+      --q-pink-text: #f9a8d4;
+
+      --svg-line: rgba(148, 163, 184, 0.38);
+      --svg-label-bg: rgba(15, 23, 42, 0.90);
+      --svg-label-border: rgba(255, 255, 255, 0.14);
+      --svg-label-text: #e2e8f0;
+    }
+
+    /* LIGHT MODE */
+    [data-theme="light"] {
+      --bg-base: #edf2fa;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+
+      --glass-bg: rgba(255, 255, 255, 0.64);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-bg-subtle: rgba(255, 255, 255, 0.46);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-border-hover: rgba(15, 23, 42, 0.20);
+      --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.96);
+      --glass-shadow: 0 14px 34px -10px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+
+      --chip-bg: rgba(241, 245, 249, 0.82);
+      --chip-border: rgba(15, 23, 42, 0.10);
+      --divider: rgba(15, 23, 42, 0.08);
+
+      --orb-1: rgba(96, 165, 250, 0.40);
+      --orb-2: rgba(192, 132, 252, 0.34);
+      --orb-3: rgba(45, 212, 191, 0.30);
+      --orb-4: rgba(52, 211, 153, 0.28);
+      --orb-5: rgba(251, 191, 36, 0.25);
+
+      --q-blue-text: #1d4ed8;
+      --q-purple-text: #7e22ce;
+      --q-teal-text: #0f766e;
+      --q-amber-text: #b45309;
+      --q-emerald-text: #047857;
+      --q-pink-text: #be185d;
+
+      --svg-line: rgba(71, 85, 105, 0.38);
+      --svg-label-bg: rgba(255, 255, 255, 0.92);
+      --svg-label-border: rgba(15, 23, 42, 0.14);
+      --svg-label-text: #1e293b;
+    }
+
+    /* ==========================================================================
+       2. RESET & AMBIENT AURORA BACKGROUND
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: var(--transition-theme);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.9;
+      will-change: transform;
+      transition: background 0.5s ease;
+    }
+
+    .orb-1 {
+      width: 46vw; height: 46vw; max-width: 680px; max-height: 680px;
+      top: -12%; left: -8%;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
+      animation: floatOrb1 22s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 42vw; height: 42vw; max-width: 620px; max-height: 620px;
+      top: 10%; right: -10%;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
+      animation: floatOrb2 26s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 38vw; height: 38vw; max-width: 560px; max-height: 560px;
+      bottom: -10%; left: 18%;
+      background: radial-gradient(circle, var(--orb-3) 0%, transparent 70%);
+      animation: floatOrb3 24s ease-in-out infinite alternate;
+    }
+    .orb-4 {
+      width: 36vw; height: 36vw; max-width: 520px; max-height: 520px;
+      top: 44%; left: 44%;
+      background: radial-gradient(circle, var(--orb-4) 0%, transparent 70%);
+      animation: floatOrb1 28s ease-in-out infinite alternate-reverse;
+    }
+    .orb-5 {
+      width: 32vw; height: 32vw; max-width: 460px; max-height: 460px;
+      bottom: 6%; right: 6%;
+      background: radial-gradient(circle, var(--orb-5) 0%, transparent 70%);
+      animation: floatOrb2 20s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.08); }
+    }
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-35px, 45px) scale(1.06); }
+    }
+    @keyframes floatOrb3 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -35px) scale(1.1); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 20px 44px;
+    }
+
+    /* ==========================================================================
+       3. GLASSMORPHISM SURFACES
+       ========================================================================== */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+      border-radius: var(--radius-xl);
+      transition: var(--transition-theme), transform 0.2s ease;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+      border-radius: var(--radius-lg);
+      transition: var(--transition-theme), transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glass-card-interactive {
+      cursor: pointer;
+    }
+    .glass-card-interactive:hover {
+      border-color: var(--glass-border-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       4. HEADER, LIVE STACK BADGE & 4-TAB NAVIGATION
+       ========================================================================== */
+    .top-header {
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--q-blue), var(--q-purple), var(--q-teal));
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.55);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented-nav {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      border-color: var(--glass-border);
+      box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Compact Live Header Stack Badge */
+    .header-stack-badge {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: var(--q-emerald-soft);
+      border: 1px solid var(--q-emerald-border);
+      color: var(--q-emerald-text);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .header-stack-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px -4px var(--q-emerald);
+    }
+
+    .theme-toggle {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--glass-border-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       5. BADGES, DOTS & BUTTONS
+       ========================================================================== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .badge-blue { background: var(--q-blue-soft); border-color: var(--q-blue-border); color: var(--q-blue-text); }
+    .badge-purple { background: var(--q-purple-soft); border-color: var(--q-purple-border); color: var(--q-purple-text); }
+    .badge-teal { background: var(--q-teal-soft); border-color: var(--q-teal-border); color: var(--q-teal-text); }
+    .badge-amber { background: var(--q-amber-soft); border-color: var(--q-amber-border); color: var(--q-amber-text); }
+    .badge-emerald { background: var(--q-emerald-soft); border-color: var(--q-emerald-border); color: var(--q-emerald-text); }
+    .badge-pink { background: var(--q-pink-soft); border-color: var(--q-pink-border); color: var(--q-pink-text); }
+    .badge-neutral { background: var(--chip-bg); border-color: var(--chip-border); color: var(--text-secondary); }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-blue { background: var(--q-blue); box-shadow: 0 0 8px var(--q-blue); }
+    .dot-purple { background: var(--q-purple); box-shadow: 0 0 8px var(--q-purple); }
+    .dot-teal { background: var(--q-teal); box-shadow: 0 0 8px var(--q-teal); }
+    .dot-amber { background: var(--q-amber); box-shadow: 0 0 8px var(--q-amber); }
+    .dot-emerald { background: var(--q-emerald); box-shadow: 0 0 8px var(--q-emerald); }
+    .dot-pink { background: var(--q-pink); box-shadow: 0 0 8px var(--q-pink); }
+
+    .btn-glass {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-glass:hover {
+      border-color: var(--glass-border-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--q-blue), var(--q-purple));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px -6px rgba(99, 102, 241, 0.65);
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    /* ==========================================================================
+       6. VIEW SECTIONS & TYPOGRAPHY
+       ========================================================================== */
+    .view-section {
+      display: none;
+      animation: fadeSlideIn 0.26s ease-out forwards;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .body-text {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       7. TAB 1: THE PIPELINE (6-STAGE DIAGRAM + 2 PARALLEL LANES + DEEP-DIVE)
+       ========================================================================== */
+    .diagram-canvas {
+      padding: 22px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diagram-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .diagram-stage {
+      position: relative;
+      width: 100%;
+    }
+
+    .diagram-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .flow-path {
+      fill: none;
+      stroke: var(--svg-line);
+      stroke-width: 2;
+      stroke-dasharray: 6 6;
+      animation: dashFlow 22s linear infinite;
+      transition: stroke 0.25s ease, stroke-width 0.25s ease;
+    }
+
+    .flow-path.highlighted {
+      stroke-width: 2.8;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -120; }
+    }
+
+    .pipeline-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+    }
+
+    .flow-node {
+      position: relative;
+      text-align: left;
+      padding: 13px 13px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), 0 8px 20px -8px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 132px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    .flow-node:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-hover);
+    }
+
+    .flow-node.active {
+      transform: translateY(-2px);
+      border-color: var(--active-color, var(--q-blue));
+      box-shadow: var(--glass-highlight), 0 0 0 2px var(--active-glow, rgba(59, 130, 246, 0.35)), 0 14px 28px -8px rgba(0, 0, 0, 0.35);
+    }
+
+    .node-num {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-secondary);
+      display: inline-block;
+    }
+
+    .node-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin: 8px 0 4px;
+      line-height: 1.22;
+    }
+
+    .node-tool {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .parallel-lanes {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .lane-card {
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--glass-bg-subtle);
+      border: 1px dashed var(--glass-border-hover);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lane-card:hover {
+      background: var(--glass-bg-strong);
+      transform: translateY(-2px);
+    }
+
+    .lane-card.active {
+      border-style: solid;
+      border-color: var(--active-color, var(--q-amber));
+      background: var(--glass-bg-strong);
+      box-shadow: 0 0 0 2px var(--active-glow, rgba(245, 158, 11, 0.3));
+    }
+
+    .deep-dive {
+      padding: 24px 26px;
+    }
+
+    .deep-dive-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .deep-dive-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .artifact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      width: 100%;
+    }
+
+    .pro-tip-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--q-amber-soft), var(--glass-bg-subtle));
+      border: 1px solid var(--q-amber-border);
+    }
+
+    /* ==========================================================================
+       8. TAB 2: THE TOOLS (PUBLIC SELF-AUDIT, SHARED BANNER, SCOREBOARD, 21 TOOLS)
+       ========================================================================== */
+    .shared-banner {
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--q-purple-soft), var(--q-blue-soft));
+      border: 1px solid var(--q-purple-border);
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .shared-banner.visible {
+      display: flex;
+    }
+
+    .scoreboard-panel {
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .scoreboard-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .score-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px 16px;
+    }
+
+    .score-main {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .score-untapped {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--q-amber-text);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--q-amber-soft);
+      border: 1px solid var(--q-amber-border);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--q-blue), var(--q-purple), var(--q-emerald));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Search & Filter Controls */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border-radius: 12px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--q-blue);
+      box-shadow: 0 0 0 3px var(--q-blue-soft);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--glass-border-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-pill.active {
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      border-color: var(--q-blue);
+      box-shadow: 0 0 0 2px var(--q-blue-soft);
+    }
+
+    /* 21 Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .tool-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+    }
+
+    .tool-card.selected {
+      border-color: var(--q-emerald);
+      box-shadow: var(--glass-highlight), 0 0 0 1px var(--q-emerald-border), 0 14px 30px -10px rgba(16, 185, 129, 0.25);
+    }
+
+    .tool-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tool-title {
+      margin: 8px 0 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .tool-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+    }
+
+    /* Interactive "I use this" Toggle Button */
+    .use-toggle {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .use-toggle:hover {
+      border-color: var(--glass-border-hover);
+      color: var(--text-primary);
+    }
+
+    .use-toggle.active {
+      background: var(--q-emerald-soft);
+      border-color: var(--q-emerald);
+      color: var(--q-emerald-text);
+    }
+
+    .toggle-track {
+      width: 28px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--divider);
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .use-toggle.active .toggle-track {
+      background: var(--q-emerald);
+    }
+
+    .toggle-knob {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .use-toggle.active .toggle-knob {
+      transform: translateX(12px);
+    }
+
+    /* Collapsible 2026 Renames & Sunsets Drawer */
+    .sunsets-drawer {
+      margin-top: 24px;
+      overflow: hidden;
+    }
+
+    .drawer-trigger {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      padding: 16px 22px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-content {
+      display: none;
+      padding: 0 22px 20px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .drawer-content.open {
+      display: block;
+    }
+
+    .sunset-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+    .sunset-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* ==========================================================================
+       9. TAB 3: TOOL & QUOTA MAP (5 BUCKETS)
+       ========================================================================== */
+    .buckets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .bucket-card {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bucket-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-hover);
+    }
+
+    .bucket-card.active {
+      background: var(--glass-bg-strong);
+      border-color: var(--b-color);
+      box-shadow: 0 0 0 2px var(--b-glow), var(--glass-shadow);
+    }
+
+    .strategy-panel {
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    /* ==========================================================================
+       10. TAB 4: WHICH TOOL? (8-SCENARIO ROUTER)
+       ========================================================================== */
+    .router-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scenario-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .scenario-btn:hover {
+      border-color: var(--glass-border-hover);
+      color: var(--text-primary);
+      transform: translateX(3px);
+    }
+
+    .scenario-btn.active {
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      border-color: var(--q-blue);
+      box-shadow: 0 0 0 2px var(--q-blue-soft), var(--glass-shadow);
+    }
+
+    .verdict-card {
+      padding: 26px 28px;
+      position: sticky;
+      top: 110px;
+    }
+
+    .verdict-tool {
+      margin: 6px 0 12px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .verdict-box {
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      margin-top: 14px;
+    }
+
+    .verdict-box-alt {
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+      margin-top: 12px;
+    }
+
+    /* ==========================================================================
+       11. FOOTER & TOAST NOTIFICATION
+       ========================================================================== */
+    .app-footer {
+      margin-top: 32px;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-link {
+      color: var(--q-blue-text);
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+    .footer-link:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--q-emerald-border);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .pipeline-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .diagram-svg {
+        display: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .deep-dive-grid,
+      .router-grid,
+      .parallel-lanes {
+        grid-template-columns: 1fr;
+      }
+      .verdict-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 12px 12px 36px;
+      }
+      .top-header {
+        position: static;
+        padding: 14px;
+      }
+      .pipeline-grid {
+        grid-template-columns: 1fr;
+      }
+      .segmented-nav {
+        width: 100%;
+      }
+      .nav-btn {
+        flex: 1;
+        padding: 7px 8px;
+        font-size: 0.74rem;
+      }
+      .deep-dive,
+      .verdict-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Floating Aurora Orbs -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="glass-panel top-header">
+      <div class="header-row">
+        <div class="brand-group">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Google AI Pro</h1>
+            <p class="brand-subtitle">Ecosystem, Quotas &amp; Builder Workflow</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <nav class="segmented-nav" aria-label="Main Tabs">
+            <button id="tab-pipeline" class="nav-btn active" onclick="switchTab('pipeline')">1. The Pipeline</button>
+            <button id="tab-tools" class="nav-btn" onclick="switchTab('tools')">2. The Tools</button>
+            <button id="tab-map" class="nav-btn" onclick="switchTab('map')">3. Tool &amp; Quota Map</button>
+            <button id="tab-router" class="nav-btn" onclick="switchTab('router')">4. Which Tool?</button>
+          </nav>
+
+          <!-- Live Stack Counter Badge -->
+          <button id="header-stack-badge" class="header-stack-badge" onclick="switchTab('tools')" title="Click to audit your Google AI Pro stack">
+            <span class="dot dot-emerald"></span>
+            <span id="header-stack-text">My Stack: 0 / 21</span>
+          </button>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark or Light Mode">
+            <span id="theme-icon"></span>
+            <span id="theme-label">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== TAB 1: THE PIPELINE ==================== -->
+    <section id="view-pipeline" class="view-section active">
+      <div class="glass-panel diagram-canvas">
+        <div class="diagram-header">
+          <span class="kicker" style="margin:0;">End-to-End Builder Workflow (6 Stages + 2 Parallel Lanes)</span>
+          <span style="font-size:0.76rem; color:var(--text-muted);">Click any stage or lane to inspect handoffs &amp; quota strategy</span>
+        </div>
+
+        <div class="diagram-stage" id="diagram-stage">
+          <svg class="diagram-svg" id="diagram-svg" aria-hidden="true"></svg>
+          <div class="pipeline-grid" id="pipeline-grid"></div>
+        </div>
+
+        <div class="parallel-lanes" id="parallel-lanes"></div>
+      </div>
+
+      <!-- Stage Deep-Dive Panel -->
+      <div class="glass-panel deep-dive" id="deep-dive-panel"></div>
+    </section>
+
+    <!-- ==================== TAB 2: THE TOOLS (PUBLIC SELF-AUDIT) ==================== -->
+    <section id="view-tools" class="view-section">
+      <!-- Shared View Mode Banner -->
+      <div id="shared-banner" class="shared-banner" role="status">
+        <div>
+          <span class="kicker" style="color:var(--q-purple-text); margin-bottom:2px;">Shared Stack Preview</span>
+          <div id="shared-banner-text" style="font-weight:700; font-size:0.94rem;">Viewing a shared Google AI Pro stack (0 of 21 tools)</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="saveSharedAsMine()">Save as My Stack</button>
+          <button type="button" class="btn-glass" onclick="resetSharedMode()">Reset &amp; Build My Own</button>
+        </div>
+      </div>
+
+      <!-- Live Utilization Scoreboard -->
+      <div class="glass-panel scoreboard-panel">
+        <div class="scoreboard-top">
+          <div class="score-metrics">
+            <span class="score-main" id="score-main-text">You're using 0 of 21 tools (0%)</span>
+            <span class="score-untapped" id="score-untapped-text">21 untapped</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-primary" onclick="shareMyStack()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Share My Stack
+            </button>
+            <button type="button" class="btn-glass" onclick="clearMyStack()">Clear All</button>
+          </div>
+        </div>
+        <div class="progress-track" aria-label="Tool utilization progress">
+          <div class="progress-fill" id="score-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Search + Status & Category Filters -->
+      <div class="controls-stack">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="text" id="tools-search" class="search-input" placeholder="Search 21 tools by name, capability, category, or quota bucket..." oninput="handleSearch(this.value)" />
+          </div>
+        </div>
+
+        <div class="filter-row" id="status-filters"></div>
+        <div class="filter-row" id="category-filters"></div>
+      </div>
+
+      <!-- 21 Tools Grid -->
+      <div class="tools-grid" id="tools-directory-grid"></div>
+
+      <!-- Collapsible 2026 Renames & Sunsets Drawer -->
+      <div class="glass-panel sunsets-drawer">
+        <button type="button" class="drawer-trigger" onclick="toggleSunsetsDrawer()" aria-expanded="false" id="sunsets-trigger">
+          <span style="display:flex; align-items:center; gap:10px;">
+            <span class="badge badge-amber">Heads-Up</span>
+            <span>2026 Renames &amp; Sunsets (So You Don't Hunt Dead Links)</span>
+          </span>
+          <span id="sunsets-chevron" style="font-family:var(--font-mono); font-size:0.85rem; color:var(--text-muted);">+ Show</span>
+        </button>
+        <div class="drawer-content" id="sunsets-content">
+          <div class="sunset-item">
+            <div style="font-weight:700; font-size:0.9rem; margin-bottom:4px;">Firebase Studio (formerly Project IDX)</div>
+            <p class="body-text" style="font-size:0.84rem;">Sunsetting <strong>March 22, 2027</strong> (new workspaces disabled June 22, 2026). Migrate cloud prototyping to <strong>Google AI Studio</strong> or <strong>Antigravity</strong>; Core Firebase (Firestore, Auth, App Hosting) is completely unaffected.</p>
+          </div>
+          <div class="sunset-item">
+            <div style="font-weight:700; font-size:0.9rem; margin-bottom:4px;">Gemini CLI (Personal / AI Pro)</div>
+            <p class="body-text" style="font-size:0.84rem;">Replaced by <strong>Antigravity CLI (<code>agy</code>)</strong> on <strong>June 18, 2026</strong> for Free, Pro, and Ultra accounts, unifying terminal agent workflows with the Antigravity ecosystem.</p>
+          </div>
+          <div class="sunset-item">
+            <div style="font-weight:700; font-size:0.9rem; margin-bottom:4px;">Imagen / Veo Standalone Labs</div>
+            <p class="body-text" style="font-size:0.84rem;">Consolidated into <strong>Nano Banana 2 / Pro</strong> (inside the Gemini App) and <strong>Google Flow</strong> (powered by your 1,000 monthly Flow credits).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TOOL & QUOTA MAP ==================== -->
+    <section id="view-map" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Tool &amp; Quota Map</h2>
+          <p class="section-desc">Google AI Pro meters usage across 5 distinct buckets. Click any bucket to filter its tools and view its cap-avoidance strategy.</p>
+        </div>
+        <button type="button" class="btn-glass" onclick="selectQuotaBucket('all')">Show All Buckets</button>
+      </div>
+
+      <div class="buckets-grid" id="quota-buckets-grid"></div>
+      <div class="glass-panel strategy-panel" id="quota-strategy-panel"></div>
+      <div class="tools-grid" id="quota-tools-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 4: WHICH TOOL? ==================== -->
+    <section id="view-router" class="view-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Which Tool Should I Open?</h2>
+          <p class="section-desc">Pick your real-world builder scenario to get the exact tool, why NOT the lookalikes, and which quota bucket it uses.</p>
+        </div>
+      </div>
+
+      <div class="router-grid">
+        <div class="scenario-list" id="scenario-list"></div>
+        <div class="glass-panel verdict-card" id="verdict-card"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="glass-panel app-footer">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span class="badge badge-blue">Last Updated: Dec 2026</span>
+        <span>100% client-side &bull; Saved in your browser's localStorage</span>
+      </div>
+      <a
+        href="https://github.com/your-username/google-ai-pro-ecosystem"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-link"
+        title="Open GitHub repository to submit a Pull Request for tool renames or quota updates"
+      >
+        Spot a change? Submit a PR &rarr;
+      </a>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="dot dot-emerald"></span>
+    <span id="toast-message">Copied!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. QUOTA BUCKETS (5 DISTINCT POOLS)
+    // =========================================================================
+    const QUOTA_BUCKETS = {
+      gemini: {
+        id: 'gemini',
+        name: 'Gemini App & Workspace Compute Pool',
+        short: 'Gemini Pool',
+        colorClass: 'blue',
+        hex: '#3b82f6',
+        glow: 'rgba(59, 130, 246, 0.35)',
+        cadence: 'Dynamic compute · 5-hr rolling + weekly ceiling · 4x Free · 1M context',
+        strategy: 'Dump massive PDFs and API specs into NotebookLM (up to 300 sources) instead of pasting them into standard Gemini chat threads—shorter thread context keeps your 5-hour compute meter much leaner.'
+      },
+      antigravity: {
+        id: 'antigravity',
+        name: 'Antigravity & Jules Agentic Quota',
+        short: 'Antigravity Pool',
+        colorClass: 'purple',
+        hex: '#a855f7',
+        glow: 'rgba(168, 85, 247, 0.35)',
+        cadence: 'Separate 5-hr rolling + weekly cap · Gemini 4 Neon/Carbon/Hydrogen + Claude 5.5',
+        strategy: 'Reserve Antigravity IDE for multi-file architecture and Orchestrator tasks. Offload quick prompt tests to AI Studio and visual layout exploration to Stitch so you never burn your 5-hour agentic bar on guesswork.'
+      },
+      developer: {
+        id: 'developer',
+        name: 'Developer Surface & Colab Limits',
+        short: 'Dev & Colab',
+        colorClass: 'teal',
+        hex: '#14b8a6',
+        glow: 'rgba(20, 184, 166, 0.35)',
+        cadence: 'Separate quotas for AI Studio playground, Colab compute, Stitch & Firebase Spark',
+        strategy: 'Prototype raw system prompts, JSON schemas, and one-click Firebase apps in Google AI Studio first, and run Python data/ML experiments in Colab AI Pro—none of these touch your Antigravity 5-hour bar.'
+      },
+      flow: {
+        id: 'flow',
+        name: 'Google Flow Monthly Media Pool',
+        short: 'Flow Credits',
+        colorClass: 'amber',
+        hex: '#f59e0b',
+        glow: 'rgba(245, 158, 11, 0.35)',
+        cadence: '1,000 monthly Flow credits for Veo 3.1 / Omni (separate from daily Nano Banana caps)',
+        strategy: 'Use Nano Banana 2 (up to 100/day in the Gemini pool) for static storyboards and styleframes first, then spend your 1,000 monthly Flow credits only on final Veo 3.1 video renders.'
+      },
+      spillover: {
+        id: 'spillover',
+        name: 'AI Credits Spillover & Cloud Perks',
+        short: 'Credits & Perks',
+        colorClass: 'emerald',
+        hex: '#10b981',
+        glow: 'rgba(16, 185, 129, 0.35)',
+        cadence: 'Optional pay-as-you-go AI Credits (one.google.com/ai/credits) + $10/mo GCP & Bundles',
+        strategy: 'Claim your $10/mo Google Cloud credit via Developer Program Premium to cover Firebase Blaze/API bills, audit bundled YouTube/Home perks for double-billing, and keep AI Credits only as an emergency sprint bridge.'
+      }
+    };
+
+    // =========================================================================
+    // 2. TAB 1 DATA: 6-STAGE PIPELINE + 2 PARALLEL LANES
+    // =========================================================================
+    const PIPELINE_ITEMS = [
+      {
+        id: 'stage-1',
+        type: 'stage',
+        num: '01',
+        title: 'Ideate & Research',
+        tools: 'Gemini App, Deep Research, NotebookLM',
+        role: 'Synthesize live web research & source-grounded specs into a crisp product brief.',
+        handoff: 'PRD & Technical Spec (Markdown)',
+        bucket: 'gemini',
+        tip: 'Run Deep Research (up to 20/day) for market/API discovery, then import all PDFs into NotebookLM (up to 300 sources) so you keep your main Gemini chat context lean.'
+      },
+      {
+        id: 'stage-2',
+        type: 'stage',
+        num: '02',
+        title: 'UI & UX Design',
+        tools: 'Google Stitch',
+        role: 'Turn your PRD into responsive multi-screen layouts and design tokens before coding.',
+        handoff: 'Responsive HTML / Figma Export & Design Tokens',
+        bucket: 'developer',
+        tip: 'Iterate on visual hierarchy and layout in Stitch first—it runs on its own free developer/labs surface so you never waste Antigravity coding quota on CSS guesswork.'
+      },
+      {
+        id: 'stage-3',
+        type: 'stage',
+        num: '03',
+        title: 'Prompt Prototype',
+        tools: 'Google AI Studio',
+        role: 'Validate raw system prompts, JSON schemas, multimodal inputs, and one-click Firebase scaffolding.',
+        handoff: 'Verified Prompt Schema + Starter Codebase',
+        bucket: 'developer',
+        tip: 'Spend the first 30 minutes proving your AI logic and Firebase Auth/Firestore setup in AI Studio’s browser workbench before moving to a local repo.'
+      },
+      {
+        id: 'stage-4',
+        type: 'stage',
+        num: '04',
+        title: 'Agentic Build & Test',
+        tools: 'Google Antigravity IDE / App',
+        role: 'Execute multi-file feature builds with subagents, Orchestrator, Gemini 4 Neon/Carbon/Hydrogen, and Claude 5.5.',
+        handoff: 'Tested Production Repository',
+        bucket: 'antigravity',
+        tip: 'Keep Antigravity focused on high-leverage multi-file engineering and visual verification. If your 5-hour bar gets tight, offload background fixes to Jules or terminal edits to agy.'
+      },
+      {
+        id: 'stage-5',
+        type: 'stage',
+        num: '05',
+        title: 'Async Repo & CLI',
+        tools: 'Jules + Antigravity CLI (agy)',
+        role: 'Delegate background GitHub PRs and bug fixes to Jules while running fast terminal edits with agy.',
+        handoff: 'Merged Pull Requests & Clean Git History',
+        bucket: 'antigravity',
+        tip: 'Queue up dependency upgrades, unit tests, and boilerplate PRs in Jules while you are in meetings—it clones your repo in the cloud and opens ready-to-review PRs.'
+      },
+      {
+        id: 'stage-6',
+        type: 'stage',
+        num: '06',
+        title: 'Media & Ship',
+        tools: 'Google Flow, Lyria 3, Core Firebase',
+        role: 'Generate custom hero video/audio assets and deploy globally with Firestore, Auth, and App Hosting.',
+        handoff: 'Live Production URL + Custom Media Assets',
+        bucket: 'flow',
+        tip: 'Burn your included 1,000 monthly Flow credits and $10/mo Google Cloud credits before paying out-of-pocket for stock video, ambient audio, or third-party hosting.'
+      },
+      {
+        id: 'lane-media',
+        type: 'lane',
+        num: 'LANE A',
+        title: 'Background & Media Lane',
+        tools: 'Google Flow (Veo 3.1 / Omni), Lyria 3 Pro, Nano Banana 2 / Pro',
+        role: 'Parallel creative production lane feeding consistent video loops, 3-minute ambient music tracks, and high-precision imagery into your app.',
+        handoff: 'MP4 Loops, Audio Stems & Hero Imagery',
+        bucket: 'flow',
+        tip: 'Draft visual concepts with Nano Banana 2 (up to 100/day) and use "Redo with Pro" for final stills—save your 1,000 monthly Flow credits strictly for Veo 3.1 video.'
+      },
+      {
+        id: 'lane-backend',
+        type: 'lane',
+        num: 'LANE B',
+        title: 'Backend & Hosting Lane',
+        tools: 'Core Firebase (Firestore, Auth, App Hosting) + $10/mo Google Cloud Credits',
+        role: 'Production backend-as-a-service providing real-time databases, Google Sign-In, App Hosting, and safe client-side Firebase AI Logic.',
+        handoff: 'Live API Endpoints, Auth Rules & Global CDN',
+        bucket: 'spillover',
+        tip: 'Start on Firebase’s Spark free tier; when you scale to Blaze pay-as-you-go, your $10/mo Developer Program Premium Cloud credit absorbs small-app hosting and API bills.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. TAB 2 DATA: 21 LATE-2026 GOOGLE AI TOOLS
+    // =========================================================================
+    const ALL_TOOLS = [
+      {
+        id: 'gemini-app',
+        name: 'Gemini App (4 Argon & 4 Hydrogen)',
+        category: 'Chat & Research',
+        bucket: 'gemini',
+        labs: false,
+        desc: 'Main web/mobile/macOS chat with 1M token context, 4x Free compute limits, and Canvas.'
+      },
+      {
+        id: 'deep-research',
+        name: 'Deep Research',
+        category: 'Chat & Research',
+        bucket: 'gemini',
+        labs: false,
+        desc: 'Autonomous multi-step web research reports (up to 20/day on Pro) citing live sources.'
+      },
+      {
+        id: 'notebooklm',
+        name: 'NotebookLM (Gemini Notebook)',
+        category: 'Chat & Research',
+        bucket: 'gemini',
+        labs: false,
+        desc: 'Source-grounded research workspace with up to 300 sources/notebook and 5x Audio/Video Overviews.'
+      },
+      {
+        id: 'gemini-workspace',
+        name: 'Gemini in Workspace',
+        category: 'Chat & Research',
+        bucket: 'gemini',
+        labs: false,
+        desc: 'Side-panel AI directly inside Gmail, Docs, Sheets, and Slides on your personal Google account.'
+      },
+      {
+        id: 'gemini-chrome',
+        name: 'Gemini in Chrome & Auto Browse',
+        category: 'Chat & Research',
+        bucket: 'gemini',
+        labs: true,
+        desc: 'Browser-native page context and agentic Auto Browse preview for multi-step web tasks.'
+      },
+      {
+        id: 'gemini-spark',
+        name: 'Gemini Spark (24/7 Agent)',
+        category: 'Coding & Agents',
+        bucket: 'gemini',
+        labs: true,
+        desc: 'Background autonomous agent for recurring workflows and scheduled tasks.'
+      },
+      {
+        id: 'antigravity',
+        name: 'Google Antigravity (App & IDE)',
+        category: 'Coding & Agents',
+        bucket: 'antigravity',
+        labs: false,
+        desc: 'Agent-first dev platform with subagents, Orchestrator, Gemini 4 Neon/Carbon/Hydrogen, and Claude Sonnet/Opus 5.5.'
+      },
+      {
+        id: 'antigravity-cli',
+        name: 'Antigravity CLI (agy)',
+        category: 'Coding & Agents',
+        bucket: 'antigravity',
+        labs: false,
+        desc: 'Terminal agent for repo edits, git workflows, and scripts (replaced Gemini CLI for Pro users in June 2026).'
+      },
+      {
+        id: 'jules',
+        name: 'Jules (Async GitHub Agent)',
+        category: 'Coding & Agents',
+        bucket: 'antigravity',
+        labs: false,
+        desc: 'Cloud-hosted asynchronous coding agent that clones repos, writes PRs, and fixes bugs in the background.'
+      },
+      {
+        id: 'ai-studio',
+        name: 'Google AI Studio',
+        category: 'Coding & Agents',
+        bucket: 'developer',
+        labs: false,
+        desc: 'Browser prompt workbench, raw API prototyping, multimodal testing, and one-click Firebase app scaffolding.'
+      },
+      {
+        id: 'colab-ai',
+        name: 'Google Colab (AI Pro Tier)',
+        category: 'Coding & Agents',
+        bucket: 'developer',
+        labs: false,
+        desc: 'Cloud Python/Jupyter notebooks with integrated AI coding agent and upgraded GPU/compute access.'
+      },
+      {
+        id: 'stitch',
+        name: 'Google Stitch',
+        category: 'UI & Media',
+        bucket: 'developer',
+        labs: false,
+        desc: 'Prompt-to-UI design generator that outputs clean, responsive frontend layouts and Figma/HTML exports.'
+      },
+      {
+        id: 'flow',
+        name: 'Google Flow (Veo 3.1 / Omni)',
+        category: 'UI & Media',
+        bucket: 'flow',
+        labs: false,
+        desc: 'AI filmmaking and video studio powered by 1,000 monthly Flow credits with character consistency.'
+      },
+      {
+        id: 'nano-banana',
+        name: 'Nano Banana 2 & Pro',
+        category: 'UI & Media',
+        bucket: 'gemini',
+        labs: false,
+        desc: 'Fast text-to-image and multi-image editing (up to 100/day) plus "Redo with Pro" for high-precision renders.'
+      },
+      {
+        id: 'lyria',
+        name: 'Lyria 3 Pro',
+        category: 'UI & Media',
+        bucket: 'gemini',
+        labs: false,
+        desc: 'High-fidelity generative music tracks (up to 3 minutes) with tempo, genre, and mood control.'
+      },
+      {
+        id: 'whisk',
+        name: 'Google Whisk',
+        category: 'UI & Media',
+        bucket: 'flow',
+        labs: true,
+        desc: 'Visual remixing lab that blends subject, scene, and style reference images without long text prompts.'
+      },
+      {
+        id: 'vids',
+        name: 'Google Vids',
+        category: 'UI & Media',
+        bucket: 'gemini',
+        labs: false,
+        desc: 'AI-assisted video presentation and storyboard editor integrated with Google Drive.'
+      },
+      {
+        id: 'firebase',
+        name: 'Core Firebase (Firestore / Auth / Hosting)',
+        category: 'Backend & Cloud',
+        bucket: 'developer',
+        labs: false,
+        desc: 'Production BaaS with real-time databases, drop-in Auth, App Hosting, and safe client-side Firebase AI Logic.'
+      },
+      {
+        id: 'gcp-credits',
+        name: '$10/mo Google Cloud Credits',
+        category: 'Backend & Cloud',
+        bucket: 'spillover',
+        labs: false,
+        desc: 'Included via Google Developer Program Premium to offset Cloud Run, Firebase Blaze, or raw Gemini API bills.'
+      },
+      {
+        id: 'yt-premium-lite',
+        name: 'YouTube Premium Lite',
+        category: 'Perks & Bundles',
+        bucket: 'spillover',
+        labs: false,
+        desc: 'Bundled ad-free YouTube viewing (without YouTube Music) — check for double-billing on standalone plans.'
+      },
+      {
+        id: 'google-home-storage',
+        name: 'Google Home Premium + 5–10 TB Storage',
+        category: 'Perks & Bundles',
+        bucket: 'spillover',
+        labs: false,
+        desc: 'Bundled Nest/Home Standard tier plus massive Google One cloud storage for datasets and media.'
+      }
+    ];
+
+    const VALID_TOOL_IDS = new Set(ALL_TOOLS.map(t => t.id));
+
+    // =========================================================================
+    // 4. TAB 4 DATA: 8 DECISION ROUTER SCENARIOS
+    // =========================================================================
+    const SCENARIOS = [
+      {
+        id: 'ui-mockup',
+        prompt: 'Quick UI mockup from a napkin sketch',
+        tool: 'Google Stitch',
+        bucket: 'developer',
+        why: 'Stitch turns plain-English prompts or rough sketches into clean, responsive multi-screen layouts with Figma and HTML exports in seconds.',
+        whyNot: 'Why NOT Antigravity: Iterating on visual layout and CSS guesswork inside your IDE burns through your 5-hour agentic coding quota.'
+      },
+      {
+        id: 'fullstack-auth',
+        prompt: 'Full-stack app with auth & DB in 10 minutes',
+        tool: 'Google AI Studio + Core Firebase',
+        bucket: 'developer',
+        why: 'AI Studio’s one-click Firebase scaffolding auto-provisions Google Sign-In, Firestore, and security rules right in the browser with zero local setup.',
+        whyNot: 'Why NOT Antigravity from scratch: Setting up local repos, env vars, and Firebase config manually is slower when you just want to validate an idea.'
+      },
+      {
+        id: 'multi-file-refactor',
+        prompt: 'Deep multi-file refactor across a repo',
+        tool: 'Google Antigravity (App & IDE)',
+        bucket: 'antigravity',
+        why: 'Built for complex local repos with Orchestrator, subagents, integrated terminal/tests, and access to Gemini 4 Neon/Carbon/Hydrogen plus Claude 5.5.',
+        whyNot: 'Why NOT AI Studio: Browser prototyping isn’t built for local Git histories, monorepos, or running local test suites.'
+      },
+      {
+        id: 'background-pr',
+        prompt: 'Background PR while I’m in meetings',
+        tool: 'Jules (Async GitHub Agent)',
+        bucket: 'antigravity',
+        why: 'Jules clones your GitHub repo in the cloud, writes tests/fixes asynchronously, and opens a clean PR for you to review when you return.',
+        whyNot: 'Why NOT Antigravity IDE: Keeping an interactive desktop session open requires your active attention and local machine.'
+      },
+      {
+        id: 'raw-prompts',
+        prompt: 'Test raw system prompts & JSON schemas',
+        tool: 'Google AI Studio',
+        bucket: 'developer',
+        why: 'Gives you exact temperature controls, structured JSON output testing, token counts, and direct SDK code snippets on a separate developer quota.',
+        whyNot: 'Why NOT Gemini Consumer App: The consumer app hides system instructions, temperature settings, and strict API schema enforcement.'
+      },
+      {
+        id: 'ambient-media',
+        prompt: 'Generate looping ambient video + music',
+        tool: 'Google Flow (Veo 3.1) + Lyria 3 Pro',
+        bucket: 'flow',
+        why: 'Uses your included 1,000 monthly Flow credits for character-consistent Veo video and Lyria 3 Pro for up to 3-minute custom audio tracks.',
+        whyNot: 'Why NOT 3rd-Party Subscriptions: You already pay for 1,000 monthly Flow credits and Lyria 3 inside AI Pro—use them first.'
+      },
+      {
+        id: 'analyze-pdfs',
+        prompt: 'Analyze 50 PDFs / technical specs',
+        tool: 'NotebookLM (Gemini Notebook)',
+        bucket: 'gemini',
+        why: 'Supports up to 300 grounded sources per notebook with inline citations and Audio/Video Overviews without bloating your main chat window.',
+        whyNot: 'Why NOT Standard Gemini Chat: Uploading 50 PDFs into a single chat spikes compute per turn and drains your 5-hour meter faster.'
+      },
+      {
+        id: 'hit-cap',
+        prompt: 'Hit my 5-hour Antigravity cap mid-sprint',
+        tool: 'AI Studio / Colab or AI Credits Spillover',
+        bucket: 'spillover',
+        why: 'Switch to AI Studio or Colab (separate developer quota) for isolated work, or enable the AI Credits spillover wallet to bridge the gap at API rates.',
+        whyNot: 'Why NOT Stopping Work: Your 5 quotas are siloed—hitting 100% in Antigravity never locks you out of Gemini App, AI Studio, or Colab.'
+      }
+    ];
+
+    // =========================================================================
+    // 5. STATE MANAGEMENT (LOCALSTORAGE + URL-HASH SHARING)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      theme: 'gap_theme',
+      stack: 'gap_my_stack'
+    };
+
+    let state = {
+      activeTab: 'pipeline',
+      activePipelineId: 'stage-1',
+      localStack: new Set(),
+      sharedStack: null, // Set of IDs when viewing a shared URL hash
+      isSharedMode: false,
+      searchQuery: '',
+      statusFilter: 'all', // all | mine | untapped | labs
+      categoryFilter: 'all',
+      sunsetsOpen: false,
+      activeQuotaBucket: 'all',
+      activeScenarioId: SCENARIOS[0].id
+    };
+
+    function loadLocalStack() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.stack);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.localStack = new Set(parsed.filter(id => VALID_TOOL_IDS.has(id)));
+            return;
+          }
+        }
+      } catch (e) {}
+      state.localStack = new Set();
+    }
+
+    function saveLocalStack() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.stack, JSON.stringify(Array.from(state.localStack)));
+      } catch (e) {}
+    }
+
+    function getActiveStack() {
+      return state.isSharedMode && state.sharedStack ? state.sharedStack : state.localStack;
+    }
+
+    function setsEqual(a, b) {
+      if (a.size !== b.size) return false;
+      for (const item of a) {
+        if (!b.has(item)) return false;
+      }
+      return true;
+    }
+
+    function parseHashForSharedStack() {
+      const hash = window.location.hash || '';
+      const match = hash.match(/stack=([^&]+)/i);
+      if (!match) {
+        state.isSharedMode = false;
+        state.sharedStack = null;
+        return;
+      }
+      const ids = decodeURIComponent(match[1])
+        .split(',')
+        .map(s => s.trim())
+        .filter(id => VALID_TOOL_IDS.has(id));
+
+      if (ids.length === 0) {
+        state.isSharedMode = false;
+        state.sharedStack = null;
+        return;
+      }
+
+      const incoming = new Set(ids);
+      if (!setsEqual(incoming, state.localStack)) {
+        state.sharedStack = incoming;
+        state.isSharedMode = true;
+        // Automatically bring user to The Tools tab if they opened a shared stack link
+        if (state.activeTab === 'pipeline') {
+          switchTab('tools');
+        }
+      } else {
+        state.isSharedMode = false;
+        state.sharedStack = null;
+      }
+    }
+
+    // =========================================================================
+    // 6. THEME & TOAST UTILITIES
+    // =========================================================================
+    const SUN_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+    const MOON_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('theme-icon').innerHTML = theme === 'dark' ? SUN_ICON : MOON_ICON;
+      document.getElementById('theme-label').textContent = theme === 'dark' ? 'Light' : 'Dark';
+      try {
+        localStorage.setItem(STORAGE_KEYS.theme, theme);
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function copyTextToClipboard(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION & SHARED HELPERS
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(`tab-${tab}`).classList.add('active');
+
+      if (tab === 'pipeline') {
+        requestAnimationFrame(drawPipelineConnectors);
+      }
+    }
+
+    function renderBucketBadge(bucketId, customLabel) {
+      const b = QUOTA_BUCKETS[bucketId];
+      return `<span class="badge badge-${b.colorClass}"><span class="dot dot-${b.colorClass}"></span>${customLabel || b.short}</span>`;
+    }
+
+    function updateHeaderBadge() {
+      const count = getActiveStack().size;
+      const prefix = state.isSharedMode ? 'Shared Stack' : 'My Stack';
+      document.getElementById('header-stack-text').textContent = `${prefix}: ${count} / ${ALL_TOOLS.length}`;
+    }
+
+    // =========================================================================
+    // 8. TAB 1 RENDERING: PIPELINE + PARALLEL LANES + DEEP-DIVE
+    // =========================================================================
+    function renderPipeline() {
+      const stages = PIPELINE_ITEMS.filter(i => i.type === 'stage');
+      const lanes = PIPELINE_ITEMS.filter(i => i.type === 'lane');
+
+      document.getElementById('pipeline-grid').innerHTML = stages.map(s => {
+        const b = QUOTA_BUCKETS[s.bucket];
+        const isActive = state.activePipelineId === s.id;
+        return `
+          <button
+            type="button"
+            id="node-${s.id}"
+            class="flow-node ${isActive ? 'active' : ''}"
+            style="--active-color:${b.hex}; --active-glow:${b.glow};"
+            onclick="selectPipelineItem('${s.id}')"
+          >
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                <span class="node-num">${s.num}</span>
+                <span class="dot dot-${b.colorClass}" title="${b.name}"></span>
+              </div>
+              <h3 class="node-title">${s.title}</h3>
+              <p class="node-tool">${s.tools}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('parallel-lanes').innerHTML = lanes.map(l => {
+        const b = QUOTA_BUCKETS[l.bucket];
+        const isActive = state.activePipelineId === l.id;
+        return `
+          <button
+            type="button"
+            class="lane-card ${isActive ? 'active' : ''}"
+            style="--active-color:${b.hex}; --active-glow:${b.glow};"
+            onclick="selectPipelineItem('${l.id}')"
+          >
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span class="node-num">${l.num}</span>
+                <strong style="font-size:0.9rem;">${l.title}</strong>
+              </div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">${l.tools}</div>
+            </div>
+            ${renderBucketBadge(l.bucket)}
+          </button>
+        `;
+      }).join('');
+
+      renderPipelineDeepDive();
+      requestAnimationFrame(drawPipelineConnectors);
+    }
+
+    function drawPipelineConnectors() {
+      const svg = document.getElementById('diagram-svg');
+      const stage = document.getElementById('diagram-stage');
+      if (!svg || !stage || window.innerWidth <= 1120) {
+        if (svg) svg.innerHTML = '';
+        return;
+      }
+
+      const stageRect = stage.getBoundingClientRect();
+      if (stageRect.width === 0) return;
+
+      const stageIds = ['stage-1', 'stage-2', 'stage-3', 'stage-4', 'stage-5', 'stage-6'];
+      let svgHtml = '';
+
+      for (let i = 0; i < stageIds.length - 1; i++) {
+        const elA = document.getElementById(`node-${stageIds[i]}`);
+        const elB = document.getElementById(`node-${stageIds[i + 1]}`);
+        if (!elA || !elB) continue;
+
+        const rA = elA.getBoundingClientRect();
+        const rB = elB.getBoundingClientRect();
+        const x1 = rA.right - stageRect.left;
+        const y1 = (rA.top + rA.bottom) / 2 - stageRect.top;
+        const x2 = rB.left - stageRect.left;
+        const y2 = (rB.top + rB.bottom) / 2 - stageRect.top;
+
+        const isHighlighted = state.activePipelineId === stageIds[i] || state.activePipelineId === stageIds[i + 1];
+        const color = isHighlighted ? QUOTA_BUCKETS[PIPELINE_ITEMS[i].bucket].hex : '';
+        svgHtml += `<path d="M ${x1} ${y1} L ${x2} ${y2}" class="flow-path ${isHighlighted ? 'highlighted' : ''}" style="${color ? `stroke:${color};` : ''}" />`;
+      }
+
+      svg.innerHTML = svgHtml;
+    }
+
+    function renderPipelineDeepDive() {
+      const item = PIPELINE_ITEMS.find(i => i.id === state.activePipelineId) || PIPELINE_ITEMS[0];
+      const b = QUOTA_BUCKETS[item.bucket];
+      const idx = PIPELINE_ITEMS.findIndex(i => i.id === item.id);
+      const prev = PIPELINE_ITEMS[(idx - 1 + PIPELINE_ITEMS.length) % PIPELINE_ITEMS.length];
+      const next = PIPELINE_ITEMS[(idx + 1) % PIPELINE_ITEMS.length];
+
+      document.getElementById('deep-dive-panel').innerHTML = `
+        <div class="deep-dive-head">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <span class="node-num">${item.type === 'stage' ? `STAGE ${item.num}` : item.num}</span>
+              ${renderBucketBadge(item.bucket, b.name)}
+            </div>
+            <h2 class="section-title" style="font-size:1.4rem;">${item.title}</h2>
+            <p class="section-desc" style="color:var(--text-secondary); font-weight:600;">${item.tools}</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-glass" onclick="selectPipelineItem('${prev.id}')">&larr; Prev</button>
+            <button type="button" class="btn-glass" onclick="selectPipelineItem('${next.id}')">Next &rarr;</button>
+          </div>
+        </div>
+
+        <div class="deep-dive-grid">
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div>
+              <span class="kicker">Role in the Workflow</span>
+              <p class="body-text">${item.role}</p>
+            </div>
+            <div>
+              <span class="kicker">Exact Handoff Artifact</span>
+              <div class="artifact-chip">
+                <span class="dot dot-${b.colorClass}"></span>
+                <span>${item.handoff}</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="padding:14px 16px; border-radius:14px; background:var(--chip-bg); border:1px solid var(--chip-border);">
+              <span class="kicker">Quota Bucket</span>
+              <div style="margin:4px 0 6px;">${renderBucketBadge(item.bucket, b.name)}</div>
+              <p class="body-text" style="font-size:0.82rem;">${b.cadence}</p>
+            </div>
+            <div class="pro-tip-card">
+              <span class="kicker" style="color:var(--q-amber-text);">Pro Cap-Saving Tip</span>
+              <p class="body-text" style="font-size:0.83rem;">${item.tip}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectPipelineItem(id) {
+      state.activePipelineId = id;
+      renderPipeline();
+    }
+
+    // =========================================================================
+    // 9. TAB 2 RENDERING: THE TOOLS (SELF-AUDIT + SHARING)
+    // =========================================================================
+    function renderToolsTab() {
+      const activeStack = getActiveStack();
+      const total = ALL_TOOLS.length;
+      const usedCount = activeStack.size;
+      const untappedCount = total - usedCount;
+      const pct = Math.round((usedCount / total) * 100);
+
+      // Update Header Badge
+      updateHeaderBadge();
+
+      // Shared View Mode Banner
+      const banner = document.getElementById('shared-banner');
+      if (state.isSharedMode) {
+        banner.classList.add('visible');
+        document.getElementById('shared-banner-text').textContent =
+          `Viewing a shared Google AI Pro stack (${usedCount} of ${total} tools)`;
+      } else {
+        banner.classList.remove('visible');
+      }
+
+      // Live Utilization Scoreboard
+      document.getElementById('score-main-text').textContent =
+        state.isSharedMode
+          ? `Shared stack uses ${usedCount} of ${total} tools (${pct}%)`
+          : `You're using ${usedCount} of ${total} tools (${pct}%)`;
+      document.getElementById('score-untapped-text').textContent = `${untappedCount} untapped`;
+      document.getElementById('score-progress-fill').style.width = `${pct}%`;
+
+      // Status Filters with Live Dynamic Counts
+      const labsCount = ALL_TOOLS.filter(t => t.labs).length;
+      const statusPills = [
+        { id: 'all', label: `All (${total})` },
+        { id: 'mine', label: `${state.isSharedMode ? 'In Shared Stack' : 'In My Stack'} (${usedCount})` },
+        { id: 'untapped', label: `Untapped (${untappedCount})` },
+        { id: 'labs', label: `Labs / Preview (${labsCount})` }
+      ];
+
+      document.getElementById('status-filters').innerHTML = statusPills.map(p => `
+        <button type="button" class="filter-pill ${state.statusFilter === p.id ? 'active' : ''}" onclick="setStatusFilter('${p.id}')">
+          ${p.label}
+        </button>
+      `).join('');
+
+      // Category Filters
+      const categories = ['all', 'Chat & Research', 'Coding & Agents', 'UI & Media', 'Backend & Cloud', 'Perks & Bundles'];
+      document.getElementById('category-filters').innerHTML = categories.map(c => `
+        <button type="button" class="filter-pill ${state.categoryFilter === c ? 'active' : ''}" onclick="setCategoryFilter('${c}')">
+          ${c === 'all' ? 'All Categories' : c}
+        </button>
+      `).join('');
+
+      // Filter Tools
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = ALL_TOOLS.filter(t => {
+        const isUsed = activeStack.has(t.id);
+        if (state.statusFilter === 'mine' && !isUsed) return false;
+        if (state.statusFilter === 'untapped' && isUsed) return false;
+        if (state.statusFilter === 'labs' && !t.labs) return false;
+        if (state.categoryFilter !== 'all' && t.category !== state.categoryFilter) return false;
+
+        if (q) {
+          const bucketName = QUOTA_BUCKETS[t.bucket].name.toLowerCase();
+          const hay = `${t.name} ${t.desc} ${t.category} ${bucketName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('tools-directory-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="glass-card" style="grid-column: 1 / -1; padding: 32px; text-align:center;">
+            <p class="body-text">No tools match your current search or filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(t => {
+        const isUsed = activeStack.has(t.id);
+        const b = QUOTA_BUCKETS[t.bucket];
+        return `
+          <article class="glass-card tool-card ${isUsed ? 'selected' : ''}">
+            <div>
+              <div class="tool-card-head">
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <span class="badge badge-neutral">${t.category}</span>
+                  ${t.labs ? `<span class="badge badge-pink">Labs / Preview</span>` : ''}
+                </div>
+                <span class="dot dot-${b.colorClass}" title="${b.name}" style="margin-top:5px;"></span>
+              </div>
+              <h3 class="tool-title">${t.name}</h3>
+              <p class="body-text" style="font-size:0.83rem;">${t.desc}</p>
+            </div>
+
+            <div class="tool-footer">
+              ${renderBucketBadge(t.bucket)}
+              <button
+                type="button"
+                class="use-toggle ${isUsed ? 'active' : ''}"
+                onclick="toggleToolUsage('${t.id}')"
+                aria-pressed="${isUsed}"
+              >
+                <span>I use this</span>
+                <span class="toggle-track"><span class="toggle-knob"></span></span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleToolUsage(toolId) {
+      // If user toggles a card while in Shared View Mode, seamlessly adopt the shared stack into their own and edit
+      if (state.isSharedMode && state.sharedStack) {
+        state.localStack = new Set(state.sharedStack);
+        state.isSharedMode = false;
+        state.sharedStack = null;
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+
+      if (state.localStack.has(toolId)) {
+        state.localStack.delete(toolId);
+      } else {
+        state.localStack.add(toolId);
+      }
+      saveLocalStack();
+      renderToolsTab();
+    }
+
+    function shareMyStack() {
+      const activeStack = getActiveStack();
+      if (activeStack.size === 0) {
+        showToast('Select at least one tool before sharing your stack.');
+        return;
+      }
+      const encoded = Array.from(activeStack).join(',');
+      const newHash = `#stack=${encoded}`;
+      window.location.hash = newHash;
+      const fullUrl = `${window.location.origin}${window.location.pathname}${window.location.search}${newHash}`;
+      copyTextToClipboard(fullUrl);
+      showToast('Shareable stack link copied!');
+    }
+
+    function clearMyStack() {
+      state.localStack.clear();
+      state.isSharedMode = false;
+      state.sharedStack = null;
+      saveLocalStack();
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      renderToolsTab();
+      showToast('Stack cleared.');
+    }
+
+    function saveSharedAsMine() {
+      if (state.sharedStack) {
+        state.localStack = new Set(state.sharedStack);
+        saveLocalStack();
+      }
+      state.isSharedMode = false;
+      state.sharedStack = null;
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      renderToolsTab();
+      showToast('Saved shared stack to your browser!');
+    }
+
+    function resetSharedMode() {
+      state.isSharedMode = false;
+      state.sharedStack = null;
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      renderToolsTab();
+      showToast('Returned to your personal stack.');
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      renderToolsTab();
+    }
+
+    function setStatusFilter(val) {
+      state.statusFilter = val;
+      renderToolsTab();
+    }
+
+    function setCategoryFilter(val) {
+      state.categoryFilter = val;
+      renderToolsTab();
+    }
+
+    function toggleSunsetsDrawer() {
+      state.sunsetsOpen = !state.sunsetsOpen;
+      const content = document.getElementById('sunsets-content');
+      const trigger = document.getElementById('sunsets-trigger');
+      const chevron = document.getElementById('sunsets-chevron');
+      content.classList.toggle('open', state.sunsetsOpen);
+      trigger.setAttribute('aria-expanded', String(state.sunsetsOpen));
+      chevron.textContent = state.sunsetsOpen ? '− Hide' : '+ Show';
+    }
+
+    // =========================================================================
+    // 10. TAB 3 RENDERING: TOOL & QUOTA MAP (5 BUCKETS)
+    // =========================================================================
+    function renderQuotaMap() {
+      const bucketList = Object.values(QUOTA_BUCKETS);
+
+      document.getElementById('quota-buckets-grid').innerHTML = bucketList.map(b => {
+        const count = ALL_TOOLS.filter(t => t.bucket === b.id).length;
+        const isActive = state.activeQuotaBucket === b.id;
+        return `
+          <button
+            type="button"
+            class="bucket-card ${isActive ? 'active' : ''}"
+            style="--b-color:${b.hex}; --b-glow:${b.glow};"
+            onclick="selectQuotaBucket('${b.id}')"
+          >
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              ${renderBucketBadge(b.id)}
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">${count} tools</span>
+            </div>
+            <div style="font-weight:700; font-size:0.92rem; line-height:1.25;">${b.name}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); line-height:1.4;">${b.cadence}</div>
+          </button>
+        `;
+      }).join('');
+
+      const strategyPanel = document.getElementById('quota-strategy-panel');
+      if (state.activeQuotaBucket === 'all') {
+        strategyPanel.innerHTML = `
+          <span class="kicker">Multi-Bucket Cap-Avoidance Strategy</span>
+          <p class="body-text">Google AI Pro splits metering across <strong>5 independent buckets</strong>. Heavy coding in Antigravity will never lock you out of the Gemini App, AI Studio, Colab, or Flow. Click any bucket card above to inspect its specific cap-avoidance playbook.</p>
+        `;
+      } else {
+        const b = QUOTA_BUCKETS[state.activeQuotaBucket];
+        strategyPanel.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+            ${renderBucketBadge(b.id, b.name)}
+            <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted);">${b.cadence}</span>
+          </div>
+          <span class="kicker" style="color:var(--q-amber-text);">Cap-Avoidance Playbook</span>
+          <p class="body-text">${b.strategy}</p>
+        `;
+      }
+
+      const tools = state.activeQuotaBucket === 'all'
+        ? ALL_TOOLS
+        : ALL_TOOLS.filter(t => t.bucket === state.activeQuotaBucket);
+
+      document.getElementById('quota-tools-grid').innerHTML = tools.map(t => `
+        <article class="glass-card tool-card">
+          <div>
+            <div class="tool-card-head">
+              <span class="badge badge-neutral">${t.category}</span>
+              ${renderBucketBadge(t.bucket)}
+            </div>
+            <h3 class="tool-title">${t.name}</h3>
+            <p class="body-text" style="font-size:0.83rem;">${t.desc}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function selectQuotaBucket(bucketId) {
+      state.activeQuotaBucket = state.activeQuotaBucket === bucketId ? 'all' : bucketId;
+      renderQuotaMap();
+    }
+
+    // =========================================================================
+    // 11. TAB 4 RENDERING: WHICH TOOL? (8-SCENARIO ROUTER)
+    // =========================================================================
+    function renderRouter() {
+      document.getElementById('scenario-list').innerHTML = SCENARIOS.map(sc => `
+        <button
+          type="button"
+          class="scenario-btn ${sc.id === state.activeScenarioId ? 'active' : ''}"
+          onclick="selectScenario('${sc.id}')"
+        >
+          <span>${sc.prompt}</span>
+          <span style="flex-shrink:0; opacity:0.7;">&rarr;</span>
+        </button>
+      `).join('');
+
+      const active = SCENARIOS.find(s => s.id === state.activeScenarioId) || SCENARIOS[0];
+      const b = QUOTA_BUCKETS[active.bucket];
+
+      document.getElementById('verdict-card').innerHTML = `
+        <span class="kicker">Recommended Tool Verdict</span>
+        <h3 class="verdict-tool">${active.tool}</h3>
+        <div style="margin-bottom: 14px;">
+          ${renderBucketBadge(active.bucket, `${b.name}`)}
+        </div>
+
+        <div class="verdict-box">
+          <span class="kicker">Why This Tool</span>
+          <p class="body-text" style="font-size:0.86rem;">${active.why}</p>
+        </div>
+
+        <div class="verdict-box-alt">
+          <span class="kicker" style="color:#fb7185;">Why NOT the Alternative</span>
+          <p class="body-text" style="font-size:0.86rem;">${active.whyNot}</p>
+        </div>
+      `;
+    }
+
+    function selectScenario(id) {
+      state.activeScenarioId = id;
+      renderRouter();
+    }
+
+    // =========================================================================
+    // 12. INITIALIZATION & EVENT LISTENERS
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      let savedTheme = 'dark';
+      try {
+        savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'dark';
+      } catch (e) {}
+      applyTheme(savedTheme);
+
+      loadLocalStack();
+      parseHashForSharedStack();
+
+      renderPipeline();
+      renderToolsTab();
+      renderQuotaMap();
+      renderRouter();
+    });
+
+    window.addEventListener('hashchange', () => {
+      parseHashForSharedStack();
+      renderToolsTab();
+    });
+
+    window.addEventListener('resize', () => {
+      if (state.activeTab === 'pipeline') {
+        drawPipelineConnectors();
+      }
+    });
+  </script>
+</body>
+</html>
