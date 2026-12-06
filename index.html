@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Google AI Pro: Ecosystem &amp; Builder Workflow</title>
-  <meta name="description" content="Interactive map of Google AI Pro's 21 tools, 5 independent quota buckets, and 6-stage builder workflow. Audit your stack locally and share your setup." />
+  <meta name="description" content="Interactive map of Google AI Pro's 22 tools, 5 independent quota buckets, and 6-stage builder workflow. Audit your stack locally and share your setup." />
 
   <!-- OpenGraph Meta Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://google-ai-pro-map.vercel.app/" />
   <meta property="og:title" content="Google AI Pro: Ecosystem &amp; Builder Workflow" />
-  <meta property="og:description" content="Explore all 21 Google AI Pro tools, 5 independent quota buckets, and the 6-stage handoff pipeline. Toggle what you use and share your stack." />
+  <meta property="og:description" content="Explore all 22 Google AI Pro tools, 5 independent quota buckets, and the 6-stage handoff pipeline. Toggle what you use and share your stack." />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://google-ai-pro-map.vercel.app/" />
   <meta name="twitter:title" content="Google AI Pro: Ecosystem &amp; Builder Workflow" />
-  <meta name="twitter:description" content="Interactive map of Google AI Pro's 21 tools, 5 quota buckets, and 6-stage builder pipeline." />
+  <meta name="twitter:description" content="Interactive map of Google AI Pro's 22 tools, 5 quota buckets, and 6-stage builder pipeline." />
 
   <style>
     /* ==========================================================================
@@ -273,7 +273,7 @@
       flex-wrap: wrap;
     }
 
-    /* Progress Pill: My Stack: X / 21 tools used */
+    /* Progress Pill: My Stack: X / 22 tools used */
     .stack-pill {
       display: flex;
       align-items: center;
@@ -970,7 +970,7 @@
     }
 
     /* ==========================================================================
-       7. TAB 2: THE TOOLS (21)
+       7. TAB 2: THE TOOLS (22)
        ========================================================================== */
     .tools-toolbar {
       display: flex;
@@ -1412,7 +1412,7 @@
               </svg>
             </span>
             <div class="stack-pill-body">
-              <div class="stack-pill-text">My Stack: <strong id="stack-count-num">0</strong> / 21 tools used</div>
+              <div class="stack-pill-text">My Stack: <strong id="stack-count-num">0</strong> / <span id="stack-total-num">22</span> tools used</div>
               <div class="progress-track">
                 <div class="progress-fill" id="stack-progress-fill"></div>
               </div>
@@ -1439,7 +1439,7 @@
       <div class="sub-nav-inner">
         <div class="tabs-list">
           <button type="button" id="tab-pipeline" class="tab-btn active" onclick="switchTab('pipeline')">The Pipeline</button>
-          <button type="button" id="tab-tools" class="tab-btn" onclick="switchTab('tools')">The Tools (21)</button>
+          <button type="button" id="tab-tools" class="tab-btn" onclick="switchTab('tools')">The Tools (<span id="tab-tools-count">22</span>)</button>
           <button type="button" id="tab-quotas" class="tab-btn" onclick="switchTab('quotas')">Quota Map</button>
           <button type="button" id="tab-router" class="tab-btn" onclick="switchTab('router')">Which Tool?</button>
         </div>
@@ -1501,14 +1501,14 @@
       <div class="glass-container deep-dive-panel" id="deep-dive-panel"></div>
     </section>
 
-    <!-- TAB 2: THE TOOLS (21) -->
+    <!-- TAB 2: THE TOOLS (22) -->
     <section id="view-tools" class="view-section">
       <div class="tools-toolbar">
         <div class="search-box">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
-          <input type="text" id="tools-search" class="search-input" placeholder="Search 21 Google AI tools..." oninput="renderToolsDirectory()" />
+          <input type="text" id="tools-search" class="search-input" placeholder="Search 22 Google AI tools..." oninput="renderToolsDirectory()" />
         </div>
 
         <div class="filter-pills" id="tools-filter-pills"></div>
@@ -1524,6 +1524,10 @@
         </button>
         <div class="drawer-body" id="renames-body">
           <div class="renames-grid">
+            <div class="rename-item">
+              <strong>Gemini CLI &amp; Code Assist (Individual) &rarr; Sunset June 18, 2026</strong>
+              Sunset June 18, 2026 for AI Pro/Ultra/Free accounts; transitioned to Antigravity CLI (Gemini CLI remains available only via Enterprise or paid API keys).
+            </div>
             <div class="rename-item">
               <strong>Firebase Studio (Project IDX) &rarr; Sunsetting</strong>
               Cloud IDE workspaces sunset March 22, 2027. Agentic app building moved into Google AI Studio Build and Antigravity.
@@ -1595,7 +1599,7 @@
         svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L4 20h4.5l3.5-8 3.5 8H20L12 3z"/><path d="M8.5 15h7"/></svg>`
       },
       cli: {
-        bg: 'linear-gradient(135deg, #0f766e, #10b981)',
+        bg: 'linear-gradient(135deg, #4f46e5, #9333ea)',
         svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 17 11 11 5 5"/><line x1="13" y1="19" x2="20" y2="19"/></svg>`
       },
       firebase: {
@@ -1645,11 +1649,15 @@
       railway: {
         bg: 'linear-gradient(135deg, #1e1b4b, #7c3aed)',
         svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="12" rx="3"/><path d="M4 11h16"/><line x1="7" y1="20" x2="17" y2="20"/><line x1="8" y1="16" x2="6" y2="20"/><line x1="16" y1="16" x2="18" y2="20"/></svg>`
+      },
+      colab: {
+        bg: 'linear-gradient(135deg, #0f766e, #14b8a6)',
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3"/><line x1="12" y1="15" x2="17" y2="15"/></svg>`
       }
     };
 
     // =========================================================================
-    // 2. COMPLETE 21-TOOL DATASET (LATE 2026 GOOGLE AI PRO)
+    // 2. COMPLETE 22-TOOL DATASET (LATE 2026 GOOGLE AI PRO)
     // =========================================================================
     const TOOLS = [
       // --- TOP 6 PIPELINE STAGES ---
@@ -1695,23 +1703,23 @@
         stageLabel: '3. Heavy AI Building',
         description: 'Standalone agentic desktop IDE with multi-file planning, dynamic subagents, Stitch MCP integration, and embedded browser verification.',
         handoff: 'Tested Multi-File Repo -> Git & Firebase Hosting',
-        quotaTip: 'Runs on its own 5-hour rolling + weekly cap (shared with Jules). Offload routine shell/git chores to Gemini CLI to stretch your sprint.',
+        quotaTip: 'Runs on its own 5-hour rolling + weekly cap (shared with Antigravity CLI & Jules). Offload heavy Python/ML notebooks to Google Colab (200 CCUs/mo) or planning/specs to Gemini Web to preserve agentic IDE headroom.',
         whenUse: 'Use for real multi-file apps, complex refactors, and visual browser testing. Skip for tiny one-off bash or FFmpeg commands.'
       },
       {
         id: 'cli',
-        name: 'Gemini CLI',
-        subtitle: 'Repo & Git Offload',
+        name: 'Antigravity CLI',
+        subtitle: 'Terminal & Shell Agent',
         category: 'Build & Code',
-        quotaClass: 'q3',
-        quotaLabel: 'Quota 3: CLI 1.5K/day',
+        quotaClass: 'q2',
+        quotaLabel: 'Quota 2: Shared 5hr/Wk',
         icon: 'cli',
         pipelineSlot: 'top',
         stageLabel: '4. Terminal & Shell',
-        description: 'Terminal-native coding agent for fast git diffs, commit messages, bash/FFmpeg scripts, and quick repo Q&A.',
+        description: 'Terminal-native agentic CLI (successor to Gemini CLI for AI Pro) for fast git diffs, commit messages, bash/FFmpeg scripts, and headless repo automation.',
         handoff: 'Clean Commits, Scripts & Refactors -> Local Repo',
-        quotaTip: 'Completely separate 1,500 requests/day bucket—your #1 pressure-relief valve when Antigravity’s 5-hour bar gets tight.',
-        whenUse: 'Use for terminal grunt work, build logs, and quick edits. Skip when you need multi-agent UI verification.'
+        quotaTip: 'Shares the Antigravity 5-hour rolling + weekly compute bucket with the desktop IDE and Jules (individual Gemini CLI access sunset June 18, 2026). Keep prompts concise to stretch your sprint window.',
+        whenUse: 'Use for headless terminal workflows, build logs, git chores, and shell scripts without opening the full IDE. Offload Python/data/ML scripts to Google Colab (200 CCUs/mo) when you want a separate compute pool.'
       },
       {
         id: 'firebase',
@@ -1756,7 +1764,7 @@
         pipelineSlot: 'support',
         description: 'Flagship reasoning with Gemini 4 Argon, 4 Hydrogen, and 3.5 Pro (1M context window) across web, mobile, and macOS.',
         handoff: 'Architecture Plans, PRDs & Copy -> Pipeline Stages 1–3',
-        quotaTip: '4x Free tier allowance on a rolling 5-hour window + weekly cap. Does not consume Antigravity or Gemini CLI quota.',
+        quotaTip: '4x Free tier allowance on a rolling 5-hour window + weekly cap. Does not consume Antigravity IDE/CLI or Google Colab quota.',
         whenUse: 'Use for brainstorming, architecture reviews, and writing specs. Skip for direct multi-file repo editing.'
       },
       {
@@ -1802,7 +1810,7 @@
         whenUse: 'Use for comparing SaaS pricing, filling repetitive web forms, or summarizing open tabs. Skip for GitHub repo management.'
       },
 
-      // --- ADDITIONAL 11 TOOLS (FOR FULL 21-TOOL DIRECTORY) ---
+      // --- ADDITIONAL 12 TOOLS (FOR FULL 22-TOOL DIRECTORY) ---
       {
         id: 'jules',
         name: 'Google Jules',
@@ -1815,13 +1823,23 @@
       },
       {
         id: 'codeassist',
-        name: 'Gemini Code Assist',
-        subtitle: 'VS Code & JetBrains Plugin',
+        name: 'Gemini Code Assist (Legacy)',
+        subtitle: 'VS Code / JetBrains (Ent & API)',
+        category: 'Build & Code',
+        quotaClass: 'q5',
+        quotaLabel: 'Sunset on Pro · Ent / API',
+        icon: 'cli',
+        description: 'Individual AI Pro/Free access sunset June 18, 2026 (transitioned to Antigravity & Antigravity CLI). Remains available via Enterprise licenses or paid Gemini API keys.'
+      },
+      {
+        id: 'colab',
+        name: 'Google Colab',
+        subtitle: 'GPU / TPU Cloud Notebooks',
         category: 'Build & Code',
         quotaClass: 'q3',
-        quotaLabel: 'Quota 3: CLI 1.5K/day',
-        icon: 'cli',
-        description: 'Inline autocomplete and chat inside VS Code and JetBrains IDEs, sharing the generous 1,500 daily request bucket with Gemini CLI.'
+        quotaLabel: 'Quota 3: 200 CCUs/mo',
+        icon: 'colab',
+        description: 'Managed Jupyter notebooks with 200 Colab Compute Units (CCUs)/month (included in AI Pro as of Sept 2026) for GPU/TPU compute, priority queuing, and running or fine-tuning open-source models. Background execution remains Ultra-only.'
       },
       {
         id: 'deepresearch',
@@ -1915,7 +1933,7 @@
       }
     ];
 
-    // Optional Non-Google Hosting Alternatives (Outside the 21 AI Pro Tools)
+    // Optional Non-Google Hosting Alternatives (Outside the 22 AI Pro Tools)
     const ALT_HOSTING_OPTIONS = [
       {
         id: 'vercel-neon',
@@ -1926,7 +1944,7 @@
         stageLabel: 'Optional Stage 5 Branch · External',
         quotaClass: 'ext',
         quotaLabel: 'Hobby $0 · Neon Free 1 GB',
-        handoff: 'Push repo from Antigravity or Gemini CLI to GitHub -> Vercel auto-builds production & per-PR preview URLs; Neon connects via Vercel Marketplace to inject DATABASE_URL and branch Postgres alongside each PR.',
+        handoff: 'Push repo from Antigravity or Antigravity CLI to GitHub -> Vercel auto-builds production & per-PR preview URLs; Neon connects via Vercel Marketplace to inject DATABASE_URL and branch Postgres alongside each PR.',
         quotaTip: 'Vercel Hobby is $0 (strictly personal, non-commercial; 100 GB transfer, 1M function invocations, pauses at caps with no surprise bills); commercial apps require Pro ($20/mo with $20 usage credit). Neon Free is $0 permanent (100 projects, 1 GB/project, 100 CU-hrs/mo, scale-to-zero after 5 min, 10 branches).',
         whenUse: 'Pick over Firebase when you want relational SQL (Postgres with Prisma/Drizzle), instant static/Next.js edge deploys (this map itself runs on Vercel), and zero-config PR previews. Skip Vercel Hobby for commercial projects or long-running stateful workers.'
       },
@@ -1992,19 +2010,19 @@
       },
       {
         id: 'q2',
-        badge: 'Bucket 2 · Agentic IDE',
-        title: 'Antigravity & Jules Pool',
-        meter: 'Separate 5-hr Rolling Window + Weekly Agent Cap',
-        tools: ['Antigravity', 'Google Jules'],
-        playbook: 'Completely isolated from Gemini Web and Gemini CLI. Reserve this bucket for multi-file feature builds, refactors, and browser verification.'
+        badge: 'Bucket 2 · Agentic IDE & CLI',
+        title: 'Antigravity IDE, CLI & Jules',
+        meter: 'Shared 5-hr Rolling Window + Weekly Agent Cap',
+        tools: ['Antigravity', 'Antigravity CLI', 'Google Jules'],
+        playbook: 'Completely isolated from Gemini Web and Google Colab. Antigravity IDE, Antigravity CLI, and Jules all draw from this shared 5-hour + weekly pool—offload architecture specs to Gemini Web and Python/ML workloads to Colab.'
       },
       {
         id: 'q3',
-        badge: 'Bucket 3 · Terminal & IDE',
-        title: 'Gemini CLI & Code Assist',
-        meter: 'Hard 1,500 Requests / Day (Resets Daily)',
-        tools: ['Gemini CLI', 'Gemini Code Assist'],
-        playbook: 'Your highest-leverage offload lane. Run git diffs, commit messages, bash/FFmpeg scripts, and quick refactors here so you never stall mid-sprint in Antigravity.'
+        badge: 'Bucket 3 · Google Colab Compute',
+        title: 'Google Colab Compute',
+        meter: '200 Colab Compute Units (CCUs) / Month (Resets Monthly)',
+        tools: ['Google Colab'],
+        playbook: 'Included in AI Pro as of Sept 2026 for GPU/TPU notebooks, priority queuing, and running or fine-tuning open-source models—completely separate from Antigravity IDE/CLI and Gemini Web. Note: background execution remains Ultra-only.'
       },
       {
         id: 'q4',
@@ -2025,7 +2043,7 @@
     ];
 
     // =========================================================================
-    // 4. TAB 4: 8-SCENARIO DECISION ROUTER
+    // 4. TAB 4: DECISION ROUTER
     // =========================================================================
     const SCENARIOS = [
       {
@@ -2057,12 +2075,12 @@
       },
       {
         id: 's4',
-        prompt: 'I need quick git diffs, refactors, bash, or FFmpeg scripts',
-        tool: 'Gemini CLI',
-        quotaClass: 'q3',
-        quotaLabel: 'Quota 3: CLI 1.5K/day',
-        why: 'Lives directly in your terminal and draws from a completely separate 1,500 requests/day bucket—fast, lightweight, and ideal for shell/repo grunt work.',
-        whyNot: 'Why NOT Antigravity: Every routine script or git commit you run in Antigravity eats into your 5-hour agentic compute bar.'
+        prompt: 'I need quick git diffs, shell scripts, or Python/ML experiments',
+        tool: 'Antigravity CLI (Terminal) or Google Colab (Python/ML)',
+        quotaClass: 'q2',
+        quotaLabel: 'Quota 2: Shared 5hr/Wk / Quota 3: 200 CCUs/mo',
+        why: 'Antigravity CLI runs lightweight git diffs, commit messages, and bash/FFmpeg tasks directly in your terminal (sharing your Antigravity 5-hr/weekly bucket). For Python scripts, data analysis, or GPU/TPU model runs, Google Colab gives you a separate 200 CCUs/month compute bucket.',
+        whyNot: 'Why NOT Gemini CLI: Individual AI Pro/Free access to Gemini CLI & Code Assist sunset June 18, 2026—terminal workflows moved to Antigravity CLI (Gemini CLI is now Enterprise or paid API keys only).'
       },
       {
         id: 's5',
@@ -2085,11 +2103,11 @@
       {
         id: 's7',
         prompt: 'I hit 100% on Antigravity’s 5-hour bar mid-sprint',
-        tool: 'Switch to Gemini CLI or AI Credits Spillover',
+        tool: 'Offload to Google Colab, Gemini Web, or AI Credits Spillover',
         quotaClass: 'q3',
-        quotaLabel: 'Quota 3: CLI 1.5K/day / Quota 5: AI Credits',
-        why: 'Gemini CLI gives you an untouched 1,500 req/day lane to keep shipping immediately; if you must stay in Antigravity, AI Credits bridges the gap at API rates.',
-        whyNot: 'Why NOT Stopping Work: Your quotas are siloed across 5 buckets—hitting 100% in Antigravity never locks you out of Gemini CLI or Gemini Web.'
+        quotaLabel: 'Quota 3: 200 CCUs/mo / Quota 1 & 5',
+        why: 'Because Antigravity CLI and Jules share the same 5-hour Antigravity bar, move Python/ML workloads to Google Colab (200 CCUs/mo) and specs/debugging to Gemini Web or AI Studio—or bridge directly inside Antigravity using AI Credits spillover at API rates.',
+        whyNot: 'Why NOT Antigravity CLI to Bypass the Cap: Unlike the sunset Gemini CLI bucket, Antigravity CLI shares your Antigravity IDE quota. Use an isolated bucket (Colab, Gemini Web) or AI Credits instead.'
       },
       {
         id: 's8',
@@ -2108,6 +2126,15 @@
         quotaLabel: 'Optional · External (Not in AI Pro)',
         why: 'Use Vercel + Neon for static/Next.js apps with serverless Postgres and automatic PR preview branches ($0 personal Hobby + Neon Free). Use Railway ($5/mo Hobby with $5 credit) when you need always-on Docker containers, Python/Node backends, cron jobs, or bundled Postgres + Redis.',
         whyNot: 'Why NOT Firebase App Hosting here: Firebase is ideal when you want Google Auth, Firestore, and your $10/mo GCP credit under one roof—but if your stack centers on standard Postgres branching, edge previews, or persistent worker containers, Vercel + Neon or Railway fits better.'
+      },
+      {
+        id: 's10',
+        prompt: 'I need GPU/TPU notebooks to run Python or fine-tune open-source models',
+        tool: 'Google Colab (200 CCUs/month)',
+        quotaClass: 'q3',
+        quotaLabel: 'Quota 3: 200 CCUs/mo',
+        why: 'Included in AI Pro as of Sept 2026 with 200 Colab Compute Units/month, priority GPU/TPU queuing, and zero local CUDA setup—drawing from an isolated bucket separate from Antigravity and Gemini Web.',
+        whyNot: 'Why NOT Local Antigravity Only: Heavy training/inference clogs local machines and consumes IDE quota; note that unattended background execution in Colab remains AI Ultra-only.'
       }
     ];
 
@@ -2125,10 +2152,10 @@
     let myStack = new Set();
 
     function loadInitialStack() {
+      const validIds = new Set(TOOLS.map(t => t.id));
       const hash = window.location.hash || '';
       if (hash.startsWith('#stack=')) {
         const raw = decodeURIComponent(hash.slice(7));
-        const validIds = new Set(TOOLS.map(t => t.id));
         const parsed = raw.split(',').filter(id => validIds.has(id));
         myStack = new Set(parsed);
         isSharedMode = true;
@@ -2139,7 +2166,7 @@
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
         if (Array.isArray(saved)) {
-          myStack = new Set(saved);
+          myStack = new Set(saved.filter(id => validIds.has(id)));
         } else {
           // Sensible starter selection for first-time visitors
           myStack = new Set(['stitch', 'aistudio', 'cli', 'gemini']);
@@ -2170,9 +2197,16 @@
     }
 
     function updateStackProgress() {
+      const total = TOOLS.length;
       const count = myStack.size;
-      const pct = Math.round((count / TOOLS.length) * 100);
+      const pct = Math.round((count / total) * 100);
       document.getElementById('stack-count-num').textContent = count;
+      const totalEl = document.getElementById('stack-total-num');
+      if (totalEl) totalEl.textContent = total;
+      const tabCountEl = document.getElementById('tab-tools-count');
+      if (tabCountEl) tabCountEl.textContent = total;
+      const searchEl = document.getElementById('tools-search');
+      if (searchEl) searchEl.placeholder = `Search ${total} Google AI tools...`;
       document.getElementById('stack-progress-fill').style.width = `${pct}%`;
     }
 
@@ -2195,7 +2229,7 @@
       tempInput.select();
       try {
         document.execCommand('copy');
-        showToast(`Copied share link (${myStack.size} / 21 tools)!`);
+        showToast(`Copied share link (${myStack.size} / ${TOOLS.length} tools)!`);
       } catch (e) {
         showToast('Share URL updated in address bar!');
       }
@@ -2554,7 +2588,7 @@
     }
 
     // =========================================================================
-    // 10. TAB 2: THE TOOLS (21) DIRECTORY
+    // 10. TAB 2: THE TOOLS (22) DIRECTORY
     // =========================================================================
     const TOOL_FILTERS = ['All', 'My Stack', 'Untapped', 'Build & Code', 'Design & Media', 'Research & Agents', 'Cloud & Ops'];
 
