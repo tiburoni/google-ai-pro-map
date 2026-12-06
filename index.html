@@ -47,6 +47,10 @@
       --q5-bg: rgba(99, 102, 241, 0.16);
       --q5-border: rgba(99, 102, 241, 0.38);
 
+      --ext-accent: #10b981;
+      --ext-bg: rgba(16, 185, 129, 0.14);
+      --ext-border: rgba(16, 185, 129, 0.38);
+
       --radius-xl: 20px;
       --radius-lg: 15px;
       --radius-md: 11px;
@@ -94,6 +98,9 @@
 
       --connector-cyan: rgba(56, 189, 248, 0.75);
       --connector-purple: rgba(192, 132, 252, 0.80);
+
+      --ext-text: #6ee7b7;
+      --connector-ext: rgba(16, 185, 129, 0.80);
     }
 
     /* LIGHT MODE (Frosted Alabaster / Crisp White Glass) */
@@ -135,6 +142,9 @@
 
       --connector-cyan: rgba(2, 132, 199, 0.65);
       --connector-purple: rgba(147, 51, 234, 0.65);
+
+      --ext-text: #047857;
+      --connector-ext: rgba(5, 150, 105, 0.72);
     }
 
     /* ==========================================================================
@@ -607,6 +617,7 @@
     .q3 { background: var(--q3-bg); border-color: var(--q3-border); color: var(--q3-text); }
     .q4 { background: var(--q4-bg); border-color: var(--q4-border); color: var(--q4-text); }
     .q5 { background: var(--q5-bg); border-color: var(--q5-border); color: var(--q5-text); }
+    .ext { background: var(--ext-bg); border-color: var(--ext-border); color: var(--ext-text); }
 
     /* ==========================================================================
        6. TAB 1: THE PIPELINE (EXACT MOCKUP LAYOUT)
@@ -673,7 +684,7 @@
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 24px;
-      margin-bottom: 52px;
+      margin-bottom: 40px;
     }
 
     .stage-col {
@@ -700,6 +711,84 @@
     .stage-col .tool-glass-card {
       flex: 1;
       min-height: 162px;
+    }
+
+    /* Optional Hosting Branch (External Alternatives to Stage 5) */
+    .alt-hosting-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .alt-hosting-branch {
+      grid-column: 4 / 7;
+      background: var(--glass-recessed);
+      border: 1px dashed var(--ext-border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px 16px;
+    }
+
+    .alt-branch-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .alt-branch-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .alt-branch-title {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .alt-branch-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .alt-hosting-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ext-branch-card {
+      border-style: dashed;
+      border-color: var(--ext-border);
+    }
+
+    .ext-branch-card.selected {
+      border-style: solid;
+      border-color: var(--ext-accent);
+      box-shadow: var(--glass-highlight), 0 0 0 1.5px rgba(16, 185, 129, 0.65), 0 0 24px -4px rgba(16, 185, 129, 0.40);
+    }
+
+    .ext-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--ext-bg);
+      border: 1px solid var(--ext-border);
+      color: var(--ext-text);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
 
     /* Lower Recessed Support Lane */
@@ -788,6 +877,96 @@
       font-size: 0.83rem;
       line-height: 1.55;
       color: var(--text-secondary);
+    }
+
+    /* Stage 5 vs. External Hosting Comparison Table */
+    .hosting-compare {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .hosting-compare-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hosting-compare-title {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hosting-compare-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-recessed);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.79rem;
+      min-width: 680px;
+    }
+
+    .compare-table th {
+      text-align: left;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .compare-table td {
+      padding: 10px 12px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--divider);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table tbody tr {
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .compare-table tbody tr:hover {
+      background: var(--glass-card);
+    }
+
+    .compare-table tbody tr.active-row {
+      background: var(--ext-bg);
+    }
+
+    .compare-table tbody tr.active-row-google {
+      background: var(--q5-bg);
+    }
+
+    .compare-opt-name {
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 4px;
     }
 
     /* ==========================================================================
@@ -1156,6 +1335,10 @@
       .pipeline-svg {
         display: none;
       }
+      .alt-hosting-row {
+        display: block;
+        margin-bottom: 20px;
+      }
       .support-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1173,6 +1356,7 @@
         position: static;
       }
       .pipeline-top-grid,
+      .alt-hosting-grid,
       .support-grid,
       .tools-directory-grid,
       .quota-buckets-grid {
@@ -1278,7 +1462,7 @@
       <div class="glass-container pipeline-board">
         <div class="board-head">
           <h2 class="board-title">The Pipeline: Handoff Diagram</h2>
-          <span class="board-hint">Click any card to inspect handoffs &amp; quota tips · Toggle switches to track your stack</span>
+          <span class="board-hint">Click any card (including optional external hosts) to inspect handoffs &amp; notes · Toggle switches to track your Google AI Pro stack</span>
         </div>
 
         <div class="pipeline-stage-wrap" id="pipeline-stage-wrap">
@@ -1287,6 +1471,20 @@
 
           <!-- Top Row: 6 Sequential Builder Stages -->
           <div class="pipeline-top-grid" id="pipeline-top-grid"></div>
+
+          <!-- Optional Hosting Branch (External Alternatives to Stage 5) -->
+          <div class="alt-hosting-row">
+            <div class="alt-hosting-branch" id="alt-hosting-branch">
+              <div class="alt-branch-head">
+                <div class="alt-branch-title-group">
+                  <h3 class="alt-branch-title">Optional Hosting Branch</h3>
+                  <span class="ext-badge">External · Not in AI Pro</span>
+                </div>
+                <span class="alt-branch-sub">Swap Stage 5 for Postgres/PR previews or always-on containers</span>
+              </div>
+              <div class="alt-hosting-grid" id="alt-hosting-grid"></div>
+            </div>
+          </div>
 
           <!-- Lower Recessed Lane: Utility, Writing & Research -->
           <div class="support-lane" id="support-lane">
@@ -1439,6 +1637,14 @@
       cloud: {
         bg: 'linear-gradient(135deg, #0ea5e9, #3b82f6)',
         svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`
+      },
+      vercelneon: {
+        bg: 'linear-gradient(135deg, #0f172a, #10b981)',
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 4 21 19 3 19 12 4"/><path d="M12 11v4"/><circle cx="12" cy="11" r="1" fill="#fff"/></svg>`
+      },
+      railway: {
+        bg: 'linear-gradient(135deg, #1e1b4b, #7c3aed)',
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="12" rx="3"/><path d="M4 11h16"/><line x1="7" y1="20" x2="17" y2="20"/><line x1="8" y1="16" x2="6" y2="20"/><line x1="16" y1="16" x2="18" y2="20"/></svg>`
       }
     };
 
@@ -1520,7 +1726,7 @@
         description: 'Drop-in Google Sign-In, Firestore/Data Connect databases, Cloud Functions, and Git-connected global App Hosting.',
         handoff: 'Live Production URL + Managed Auth & DB',
         quotaTip: 'Start on the free Spark tier; once on Blaze pay-as-you-go, your included $10/mo Google Cloud credit absorbs small-app overages.',
-        whenUse: 'Use when you need instant Auth + database + hosting under one roof. Skip if your project is a pure static file with no backend.'
+        whenUse: 'Use when you need instant Google Sign-In, Firestore, and hosting under one roof—and want your $10/mo GCP credit to absorb small-app costs. Branch below to Vercel + Neon for Postgres/PR previews or Railway for always-on containers.'
       },
       {
         id: 'flow',
@@ -1709,6 +1915,69 @@
       }
     ];
 
+    // Optional Non-Google Hosting Alternatives (Outside the 21 AI Pro Tools)
+    const ALT_HOSTING_OPTIONS = [
+      {
+        id: 'vercel-neon',
+        name: 'Vercel + Neon',
+        subtitle: 'Edge Hosting + Serverless Postgres',
+        icon: 'vercelneon',
+        isExternal: true,
+        stageLabel: 'Optional Stage 5 Branch · External',
+        quotaClass: 'ext',
+        quotaLabel: 'Hobby $0 · Neon Free 1 GB',
+        handoff: 'Push repo from Antigravity or Gemini CLI to GitHub -> Vercel auto-builds production & per-PR preview URLs; Neon connects via Vercel Marketplace to inject DATABASE_URL and branch Postgres alongside each PR.',
+        quotaTip: 'Vercel Hobby is $0 (strictly personal, non-commercial; 100 GB transfer, 1M function invocations, pauses at caps with no surprise bills); commercial apps require Pro ($20/mo with $20 usage credit). Neon Free is $0 permanent (100 projects, 1 GB/project, 100 CU-hrs/mo, scale-to-zero after 5 min, 10 branches).',
+        whenUse: 'Pick over Firebase when you want relational SQL (Postgres with Prisma/Drizzle), instant static/Next.js edge deploys (this map itself runs on Vercel), and zero-config PR previews. Skip Vercel Hobby for commercial projects or long-running stateful workers.'
+      },
+      {
+        id: 'railway',
+        name: 'Railway',
+        subtitle: 'Always-On Containers, Cron & DB',
+        icon: 'railway',
+        isExternal: true,
+        stageLabel: 'Optional Stage 5 Branch · External',
+        quotaClass: 'ext',
+        quotaLabel: 'Free $1/mo · Hobby $5/mo',
+        handoff: 'Connect GitHub repo or run railway up from Antigravity / terminal -> auto-detects Dockerfile or app runtime, provisions Postgres/Redis/volumes on one private network, and exposes HTTPS automatically.',
+        quotaTip: 'Usage-based per-second billing (CPU ~$20/vCPU-mo, RAM ~$10/GB-mo). Free Trial grants $5 for 30 days; permanent Free plan gives $1/mo credit (up to 3 sleeping services); Hobby is $5/mo minimum including $5 usage credit with always-on containers (up to 50 projects).',
+        whenUse: 'Pick over Firebase or Vercel when you run persistent servers, WebSockets, Python/Go APIs, background workers, cron jobs, or Docker multi-service stacks (API + worker + Postgres + Redis). Skip for pure static HTML sites where Vercel Hobby or Firebase Spark is $0.'
+      }
+    ];
+
+    const HOSTING_COMPARE_ROWS = [
+      {
+        id: 'firebase',
+        name: 'Firebase App Hosting',
+        badgeClass: 'q5',
+        badgeText: 'Google AI Pro',
+        bestFor: 'Instant Google ecosystem MVPs, SSR web apps, and auth-gated dashboards',
+        dbAuth: 'Built-in Google Sign-In, Firestore (NoSQL), or Cloud SQL Data Connect',
+        tier: 'Spark $0 free tier; Blaze pay-as-you-go offset by $10/mo GCP credit',
+        watchOut: 'Blaze requires a billing card; vendor lock-in if you leave Google Cloud'
+      },
+      {
+        id: 'vercel-neon',
+        name: 'Vercel + Neon',
+        badgeClass: 'ext',
+        badgeText: 'External',
+        bestFor: 'Static sites, Next.js/React frontends, edge functions & SQL with PR previews',
+        dbAuth: 'Serverless Postgres (Neon) with 10 branches/project; BYO Auth (Clerk/Auth.js)',
+        tier: 'Vercel Hobby $0 (100 GB transfer) + Neon Free $0 (1 GB/project, 100 CU-hrs/mo)',
+        watchOut: 'Vercel Hobby is strictly non-commercial ($20/mo Pro for commercial); Neon sleeps after 5 min idle'
+      },
+      {
+        id: 'railway',
+        name: 'Railway',
+        badgeClass: 'ext',
+        badgeText: 'External',
+        bestFor: 'Always-on Docker containers, Python/Node/Go APIs, WebSockets, cron & workers',
+        dbAuth: 'One-click Postgres, Redis & persistent volumes inside private networking; BYO Auth',
+        tier: '30-day $5 trial, Free $1/mo (sleeping), or Hobby $5/mo incl. $5 credit (always-on)',
+        watchOut: 'No built-in auth; Hobby costs $5/mo minimum even for low-traffic containers'
+      }
+    ];
+
     // =========================================================================
     // 3. TAB 3: 5 INDEPENDENT QUOTA BUCKETS
     // =========================================================================
@@ -1830,6 +2099,15 @@
         quotaLabel: 'Quota 5: Spark Free + $10/mo GCP Credit',
         why: 'Start on the generous Spark free tier, and when you upgrade to Blaze pay-as-you-go, your included $10/month Google Cloud credit absorbs small-app overages.',
         whyNot: 'Why NOT Paying Out-of-Pocket Elsewhere: Claiming your $10/mo Developer Program Premium credit keeps Auth, DB, and Hosting effectively free.'
+      },
+      {
+        id: 's9',
+        prompt: 'I want Postgres, PR preview URLs, or always-on containers outside Google Cloud',
+        tool: 'Vercel + Neon (Web/SQL) or Railway (Containers/Workers)',
+        quotaClass: 'ext',
+        quotaLabel: 'Optional · External (Not in AI Pro)',
+        why: 'Use Vercel + Neon for static/Next.js apps with serverless Postgres and automatic PR preview branches ($0 personal Hobby + Neon Free). Use Railway ($5/mo Hobby with $5 credit) when you need always-on Docker containers, Python/Node backends, cron jobs, or bundled Postgres + Redis.',
+        whyNot: 'Why NOT Firebase App Hosting here: Firebase is ideal when you want Google Auth, Firestore, and your $10/mo GCP credit under one roof—but if your stack centers on standard Postgres branching, edge previews, or persistent worker containers, Vercel + Neon or Railway fits better.'
       }
     ];
 
@@ -2032,6 +2310,34 @@
     // =========================================================================
     // 9. TAB 1: RENDER PIPELINE + ANIMATED DOTTED SVG CONNECTORS + DEEP-DIVE
     // =========================================================================
+    function buildExternalHostingCardHtml(opt, isSelected) {
+      const icon = APP_ICONS[opt.icon] || APP_ICONS.cloud;
+      return `
+        <div
+          id="card-${opt.id}"
+          class="tool-glass-card ext-branch-card ${isSelected ? 'selected' : ''}"
+          onclick="selectPipelineCard('${opt.id}')"
+        >
+          <div>
+            <div class="card-top-row">
+              <div class="app-icon-box" style="background: ${icon.bg};" aria-hidden="true">
+                ${icon.svg}
+              </div>
+              <span class="ext-badge">Optional · External</span>
+            </div>
+            <div style="margin-top: 12px;">
+              <h4 class="card-title">${opt.name}</h4>
+              <p class="card-sub">${opt.subtitle}</p>
+            </div>
+          </div>
+
+          <div class="tool-meta-row">
+            <span class="quota-pill ${opt.quotaClass}">${opt.quotaLabel}</span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderPipeline() {
       const topTools = TOOLS.filter(t => t.pipelineSlot === 'top');
       const supportTools = TOOLS.filter(t => t.pipelineSlot === 'support');
@@ -2042,6 +2348,10 @@
           ${buildToolCardHtml(t, t.id === selectedPipelineId, false)}
         </div>
       `).join('');
+
+      document.getElementById('alt-hosting-grid').innerHTML = ALT_HOSTING_OPTIONS.map(opt =>
+        buildExternalHostingCardHtml(opt, opt.id === selectedPipelineId)
+      ).join('');
 
       document.getElementById('support-grid').innerHTML = supportTools.map(t =>
         buildToolCardHtml(t, t.id === selectedPipelineId, false)
@@ -2098,6 +2408,9 @@
           <marker id="arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--connector-purple)" />
           </marker>
+          <marker id="arrow-ext" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--connector-ext)" />
+          </marker>
         </defs>
       `;
 
@@ -2114,7 +2427,7 @@
       // Smooth curved dotted routing line branching down from Antigravity / CLI into lower support lane
       const anti = boxes[2];
       const cli = boxes[3];
-      const midY = anti.bottom + 24;
+      const midY = anti.bottom + 16;
       const targetX = laneLeft + 110;
 
       paths += `
@@ -2126,15 +2439,85 @@
           stroke="var(--connector-cyan)" />
       `;
 
+      // Optional Stage 5 off-ramp fork from the Stage 4 -> Stage 5 handoff into External Hosting Branch
+      const altBranchEl = document.getElementById('alt-hosting-branch');
+      if (altBranchEl) {
+        const branchTop = altBranchEl.getBoundingClientRect().top - wrapRect.top;
+        const forkX = (cli.right + boxes[4].left) / 2;
+        paths += `
+          <circle cx="${forkX}" cy="${cli.cy}" r="3.5" fill="var(--connector-ext)" />
+          <path class="dotted-connector"
+            d="M ${forkX} ${cli.cy + 4} L ${forkX} ${branchTop - 5}"
+            stroke="var(--connector-ext)" marker-end="url(#arrow-ext)" />
+        `;
+      }
+
       svg.innerHTML = paths;
     }
 
     function renderDeepDive() {
       const pipelineTools = TOOLS.filter(t => t.pipelineSlot);
-      const currentIdx = Math.max(0, pipelineTools.findIndex(t => t.id === selectedPipelineId));
-      const tool = pipelineTools[currentIdx];
-      const nextTool = pipelineTools[(currentIdx + 1) % pipelineTools.length];
+      const allPipelineItems = [...pipelineTools, ...ALT_HOSTING_OPTIONS];
+      const currentIdx = Math.max(0, allPipelineItems.findIndex(t => t.id === selectedPipelineId));
+      const tool = allPipelineItems[currentIdx];
       const icon = APP_ICONS[tool.icon] || APP_ICONS.gemini;
+
+      let actionBtnHtml = '';
+      if (tool.isExternal) {
+        if (tool.id === 'vercel-neon') {
+          actionBtnHtml = `<button type="button" class="btn-header" onclick="selectPipelineCard('railway')">Compare: Railway &rarr;</button>`;
+        } else {
+          actionBtnHtml = `<button type="button" class="btn-header" onclick="selectPipelineCard('firebase')">Back to Stage 5: Firebase App Hosting &rarr;</button>`;
+        }
+      } else {
+        const googleIdx = Math.max(0, pipelineTools.findIndex(t => t.id === tool.id));
+        const nextTool = pipelineTools[(googleIdx + 1) % pipelineTools.length];
+        actionBtnHtml = `<button type="button" class="btn-header" onclick="selectPipelineCard('${nextTool.id}')">Next Step: ${nextTool.name} &rarr;</button>`;
+      }
+
+      const kicker1 = tool.isExternal ? 'Handoff from Antigravity / Git' : 'Handoff Artifact';
+      const kicker2 = tool.isExternal ? 'Free Tier &amp; Pricing Reality (2026)' : 'Quota Rule &amp; Cap-Avoidance Tip';
+      const kicker3 = tool.isExternal ? 'When to Pick Over Firebase' : 'When to Use vs. Skip';
+
+      const compareHtml = ['firebase', 'vercel-neon', 'railway'].includes(tool.id) ? `
+        <div class="hosting-compare">
+          <div class="hosting-compare-head">
+            <h4 class="hosting-compare-title">Stage 5 Hosting Tradeoff Reference: Firebase vs. Vercel + Neon vs. Railway</h4>
+            <span class="hosting-compare-hint">Click any row to inspect its handoff &amp; tier details</span>
+          </div>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Option</th>
+                  <th>Best For</th>
+                  <th>Database &amp; Auth</th>
+                  <th>Free / Starter Tier (2026)</th>
+                  <th>Watch-Out</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${HOSTING_COMPARE_ROWS.map(row => {
+                  const isActive = row.id === tool.id;
+                  const rowCls = isActive ? (row.id === 'firebase' ? 'active-row-google' : 'active-row') : '';
+                  return `
+                    <tr class="${rowCls}" onclick="selectPipelineCard('${row.id}')">
+                      <td>
+                        <span class="compare-opt-name">${row.name}</span>
+                        <span class="quota-pill ${row.badgeClass}">${row.badgeText}</span>
+                      </td>
+                      <td>${row.bestFor}</td>
+                      <td>${row.dbAuth}</td>
+                      <td>${row.tier}</td>
+                      <td>${row.watchOut}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ` : '';
 
       document.getElementById('deep-dive-panel').innerHTML = `
         <div class="dd-header">
@@ -2144,28 +2527,29 @@
               <span class="kicker" style="margin-bottom:2px;">Stage Deep-Dive · ${tool.stageLabel || 'Support Lane'}</span>
               <h3 style="margin:0; font-size:1.15rem; font-weight:700;">${tool.name}</h3>
             </div>
+            ${tool.isExternal ? `<span class="ext-badge" style="margin-left:6px;">Optional · External</span>` : ''}
             <span class="quota-pill ${tool.quotaClass}" style="margin-left:6px;">${tool.quotaLabel}</span>
           </div>
 
-          <button type="button" class="btn-header" onclick="selectPipelineCard('${nextTool.id}')">
-            Next Step: ${nextTool.name} &rarr;
-          </button>
+          ${actionBtnHtml}
         </div>
 
         <div class="dd-grid">
           <div class="dd-box">
-            <span class="kicker">Handoff Artifact</span>
+            <span class="kicker">${kicker1}</span>
             <p class="dd-text">${tool.handoff}</p>
           </div>
           <div class="dd-box">
-            <span class="kicker">Quota Rule &amp; Cap-Avoidance Tip</span>
+            <span class="kicker">${kicker2}</span>
             <p class="dd-text">${tool.quotaTip}</p>
           </div>
           <div class="dd-box">
-            <span class="kicker">When to Use vs. Skip</span>
+            <span class="kicker">${kicker3}</span>
             <p class="dd-text">${tool.whenUse}</p>
           </div>
         </div>
+
+        ${compareHtml}
       `;
     }
 
