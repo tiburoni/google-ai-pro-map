@@ -1562,6 +1562,10 @@
         <div class="drawer-body" id="renames-body">
           <div class="renames-grid">
             <div class="rename-item">
+              <strong>Gemini Spark &rarr; Tasks (Task Mode · Nov 2026)</strong>
+              Renamed to Tasks (Task mode) in Nov 2026. Moved out of the sidebar into a Chat / Task toggle inside Gemini; base version is now free, with Pro unlocking advanced triggers and schedules.
+            </div>
+            <div class="rename-item">
               <strong>Gemini CLI &amp; Code Assist (Individual) &rarr; Sunset June 18, 2026</strong>
               Sunset June 18, 2026 for AI Pro/Ultra/Free accounts; transitioned to Antigravity CLI (Gemini CLI remains available only via Enterprise or paid API keys).
             </div>
@@ -1813,17 +1817,17 @@
       },
       {
         id: 'spark',
-        name: 'Gemini Spark',
-        subtitle: 'Autonomous Background Agent',
+        name: 'Gemini Tasks (formerly Spark)',
+        subtitle: 'Chat / Task Toggle in Gemini',
         category: 'Research & Agents',
         quotaClass: 'q1',
-        quotaLabel: 'Quota 1: 24/7 Agent',
+        quotaLabel: 'Bucket 1: Gemini App Compute',
         icon: 'spark',
         pipelineSlot: 'support',
-        description: 'Scheduled and event-driven personal agent for recurring research briefs, inbox triage, and automated daily workflows.',
-        handoff: 'Scheduled Briefs & Digests -> Your Inbox / Docs',
-        quotaTip: 'Draws from your main Gemini App & Workspace compute pool; keep recurring triggers focused to preserve 5-hour headroom.',
-        whenUse: 'Use for repeatable background monitoring and digests. Skip for interactive real-time coding sessions.'
+        description: 'Runs via the Chat / Task toggle inside the Gemini app. Basic Tasks is now free, while AI Pro unlocks precise schedules, multiple daily runs, Gmail-filter triggers, and topic monitors.',
+        handoff: 'Scheduled Briefs, Triggers & Digests -> Your Inbox / Docs',
+        quotaTip: 'Runs via the Chat / Task toggle in the Gemini app on Bucket 1 (Gemini App Compute). Basic Tasks is now free, while AI Pro unlocks precise schedules, multiple daily runs, Gmail-filter triggers, and topic monitors—keep frequent triggers focused to preserve 5-hour headroom.',
+        whenUse: 'Use for repeatable background monitoring, Gmail-filter triggers, and scheduled digests. Skip for interactive real-time coding sessions.'
       },
       {
         id: 'notebooklm',
@@ -2049,7 +2053,7 @@
         badge: 'Bucket 1 · App & Web',
         title: 'Gemini App & Workspace Pool',
         meter: '4x Free Tier · Rolling 5-hr Window + Weekly Ceiling',
-        tools: ['Gemini (Web/Mobile)', 'Gemini Spark', 'NotebookLM', 'Auto Browse', 'Deep Research', 'Lyria 3 Pro', 'Nano Banana 2', 'Workspace', 'Custom Gems'],
+        tools: ['Gemini (Web/Mobile)', 'Gemini Tasks (formerly Spark)', 'NotebookLM', 'Auto Browse', 'Deep Research', 'Lyria 3 Pro', 'Nano Banana 2', 'Workspace', 'Custom Gems'],
         playbook: 'Dynamic compute metering weighs thread length and attachments. Dump large PDFs into NotebookLM instead of pasting into chat to keep your 5-hour bar green.'
       },
       {
