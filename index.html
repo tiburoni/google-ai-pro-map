@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Google AI Pro: Ecosystem &amp; Builder Workflow</title>
-  <meta name="description" content="Interactive map of Google AI Pro's 22 tools, 5 independent quota buckets, and 6-stage builder workflow. Audit your stack locally and share your setup." />
+  <meta name="description" content="Interactive map of Google AI Pro's 22 tools, 6 independent quota buckets, and 6-stage builder workflow. Audit your stack locally and share your setup." />
 
   <!-- OpenGraph Meta Tags -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://google-ai-pro-map.vercel.app/" />
   <meta property="og:title" content="Google AI Pro: Ecosystem &amp; Builder Workflow" />
-  <meta property="og:description" content="Explore all 22 Google AI Pro tools, 5 independent quota buckets, and the 6-stage handoff pipeline. Toggle what you use and share your stack." />
+  <meta property="og:description" content="Explore all 22 Google AI Pro tools, 6 independent quota buckets, and the 6-stage handoff pipeline. Toggle what you use and share your stack." />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://google-ai-pro-map.vercel.app/" />
   <meta name="twitter:title" content="Google AI Pro: Ecosystem &amp; Builder Workflow" />
-  <meta name="twitter:description" content="Interactive map of Google AI Pro's 22 tools, 5 quota buckets, and 6-stage builder pipeline." />
+  <meta name="twitter:description" content="Interactive map of Google AI Pro's 22 tools, 6 quota buckets, and 6-stage builder pipeline." />
 
   <style>
     /* ==========================================================================
@@ -46,6 +46,10 @@
       --q5-accent: #6366f1;
       --q5-bg: rgba(99, 102, 241, 0.16);
       --q5-border: rgba(99, 102, 241, 0.38);
+
+      --q6-accent: #06b6d4;
+      --q6-bg: rgba(6, 182, 212, 0.16);
+      --q6-border: rgba(6, 182, 212, 0.40);
 
       --ext-accent: #10b981;
       --ext-bg: rgba(16, 185, 129, 0.14);
@@ -91,6 +95,7 @@
       --q3-text: #5eead4;
       --q4-text: #fcd34d;
       --q5-text: #a5b4fc;
+      --q6-text: #67e8f9;
 
       --orb-indigo: rgba(99, 102, 241, 0.26);
       --orb-violet: rgba(168, 85, 247, 0.24);
@@ -135,6 +140,7 @@
       --q3-text: #0f766e;
       --q4-text: #b45309;
       --q5-text: #4338ca;
+      --q6-text: #0e7490;
 
       --orb-indigo: rgba(99, 102, 241, 0.20);
       --orb-violet: rgba(168, 85, 247, 0.18);
@@ -617,6 +623,7 @@
     .q3 { background: var(--q3-bg); border-color: var(--q3-border); color: var(--q3-text); }
     .q4 { background: var(--q4-bg); border-color: var(--q4-border); color: var(--q4-text); }
     .q5 { background: var(--q5-bg); border-color: var(--q5-border); color: var(--q5-text); }
+    .q6 { background: var(--q6-bg); border-color: var(--q6-border); color: var(--q6-text); }
     .ext { background: var(--ext-bg); border-color: var(--ext-border); color: var(--ext-text); }
 
     /* ==========================================================================
@@ -711,6 +718,11 @@
     .stage-col .tool-glass-card {
       flex: 1;
       min-height: 162px;
+    }
+
+    .stage-col .quota-pill {
+      font-size: 0.62rem;
+      padding: 3px 7px;
     }
 
     /* Optional Hosting Branch (External Alternatives to Stage 5) */
@@ -1125,8 +1137,23 @@
     }
 
     /* ==========================================================================
-       8. TAB 3: QUOTA MAP (5 BUCKETS)
+       8. TAB 3: QUOTA MAP (6 BUCKETS)
        ========================================================================== */
+    .quota-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .quota-sub {
+      margin: 4px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
     .quota-buckets-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
@@ -1176,6 +1203,16 @@
       color: var(--text-secondary);
     }
 
+    .bucket-detail-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--glass-recessed);
+      border: 1px solid var(--glass-border);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
     .playbook-box {
       padding: 12px 14px;
       border-radius: var(--radius-md);
@@ -1187,7 +1224,7 @@
     }
 
     /* ==========================================================================
-       9. TAB 4: WHICH TOOL? (8-SCENARIO DECISION ROUTER)
+       9. TAB 4: WHICH TOOL? (DECISION ROUTER)
        ========================================================================== */
     .router-layout {
       display: grid;
@@ -1555,6 +1592,13 @@
 
     <!-- TAB 3: QUOTA MAP -->
     <section id="view-quotas" class="view-section">
+      <div class="quota-header-bar">
+        <div>
+          <h2 class="board-title">Quota Map: 6 Independent Quota Buckets</h2>
+          <p class="quota-sub">Hitting 100% in one bucket never locks you out of the other 5. Filter by bucket to inspect metering, perks, and cap-avoidance rules.</p>
+        </div>
+        <div class="filter-pills" id="quota-filter-pills"></div>
+      </div>
       <div class="quota-buckets-grid" id="quota-buckets-grid"></div>
     </section>
 
@@ -1681,14 +1725,14 @@
         name: 'Google AI Studio',
         subtitle: 'Rapid Prototyping',
         category: 'Build & Code',
-        quotaClass: 'q1',
-        quotaLabel: 'Quota 1: App & Web / API',
+        quotaClass: 'q6',
+        quotaLabel: 'Bucket 6: AI Studio Daily',
         icon: 'aistudio',
         pipelineSlot: 'top',
         stageLabel: '2. Sandbox Prompting',
-        description: 'Zero-setup browser Build Mode, structured JSON prompt testing, API key management, and one-click Firebase provisioning.',
+        description: 'Zero-setup AI Studio Playground, Build mode, and Code Assistant with higher daily per-model allowances (Gemini 4 Neon, Nano Banana 2.1, Lyria 3.5) and $10/mo claimable GCP/Gemini API credits.',
         handoff: 'Exported Prototype Code + Agent Context -> Antigravity',
-        quotaTip: 'Generous free browser Build tier; API and Firebase overages are offset by your $10/mo Google Cloud credit.',
+        quotaTip: 'Bucket 6 (Google AI Studio Daily Quota) resets daily—not on a 5-hour rolling window—and is metered per model, so switch models if you hit a cap. Includes $10/mo claimable GCP/API credits; note that Google One AI Credits do NOT work in AI Studio.',
         whenUse: 'Use for the first 30–60 minutes to validate UX, prompts, and Auth/DB. Skip if you already have an established local Git repo.'
       },
       {
@@ -1997,7 +2041,7 @@
     ];
 
     // =========================================================================
-    // 3. TAB 3: 5 INDEPENDENT QUOTA BUCKETS
+    // 3. TAB 3: 6 INDEPENDENT QUOTA BUCKETS
     // =========================================================================
     const QUOTA_BUCKETS = [
       {
@@ -2038,7 +2082,17 @@
         title: 'AI Credits + $10/mo Cloud Credit',
         meter: 'Pay-As-You-Go Spillover + $10/mo Recurring GCP Credit',
         tools: ['Firebase App Hosting', 'Google Cloud $10/mo Credit', 'AI Credits Wallet', 'Bundled Consumer Perks'],
-        playbook: 'Claim your $10/mo Developer Program Premium credit to host Firebase/Cloud Run side projects for free, and optionally top up AI Credits if you ever hit 100%.'
+        playbook: 'Claim your $10/mo Developer Program Premium credit to host Firebase/Cloud Run side projects or call Gemini APIs. Google One AI Credits (the consumer spillover wallet) bridge Gemini Web, Antigravity, and Flow, but do NOT work in AI Studio or overlap with Google Cloud credits.'
+      },
+      {
+        id: 'q6',
+        badge: 'Bucket 6 · AI Studio Daily',
+        title: 'Bucket 6: Google AI Studio (Web Quota + $10/mo API Credits)',
+        meter: 'Daily Per-Model Allowances (Resets Daily · Not 5-hr Rolling)',
+        tools: ['Google AI Studio', 'Playground / Build Mode / Code Assistant', 'Gemini 4 Neon', 'Nano Banana 2.1', 'Lyria 3.5', '$10/mo GCP / Gemini API Credits'],
+        howItMeters: 'Higher daily per-model allowances across the AI Studio Playground, Build mode, and Code Assistant. Resets daily (not on a 5-hour rolling window) and is metered per model—so if you hit a cap on one model, you can switch to another.',
+        perks: 'Unlocks Gemini 4 Neon, Nano Banana 2.1, and Lyria 3.5 in AI Studio, plus $10/month in claimable Google Cloud / Gemini API credits (usable with a paid API key in AI Studio or external apps).',
+        playbook: 'Gotcha: Google One AI Credits (the consumer spillover wallet) do NOT work in AI Studio and do not overlap with Google Cloud credits. When a model hits its daily cap, switch to another model in AI Studio or attach a paid API key backed by your $10/mo GCP credit.'
       }
     ];
 
@@ -2059,8 +2113,8 @@
         id: 's2',
         prompt: 'I want a live prototype with Google Sign-In & database in 10 minutes',
         tool: 'Google AI Studio + One-Click Firebase',
-        quotaClass: 'q1',
-        quotaLabel: 'Free Browser Tier + $10 Cloud Credit',
+        quotaClass: 'q6',
+        quotaLabel: 'Bucket 6: AI Studio Daily + $10/mo API Credit',
         why: 'Zero local setup, instant browser preview, and one-click Firebase provisioning for Auth and Firestore—with clean export to Antigravity later.',
         whyNot: 'Why NOT Antigravity: Setting up a local repo, env vars, and Firebase config manually takes longer when you just want to test an idea.'
       },
@@ -2147,6 +2201,7 @@
     let activeTab = 'pipeline';
     let selectedPipelineId = 'antigravity';
     let activeToolsFilter = 'All';
+    let activeQuotaFilter = 'all';
     let activeScenarioId = SCENARIOS[0].id;
     let isSharedMode = false;
     let myStack = new Set();
@@ -2636,27 +2691,72 @@
     // =========================================================================
     // 11. TAB 3: QUOTA MAP
     // =========================================================================
+    const QUOTA_FILTER_LABELS = {
+      q1: 'Bucket 1: App & Web',
+      q2: 'Bucket 2: Antigravity',
+      q3: 'Bucket 3: Colab',
+      q4: 'Bucket 4: Flow',
+      q5: 'Bucket 5: Cloud',
+      q6: 'Bucket 6: AI Studio'
+    };
+
     function renderQuotaMap() {
-      document.getElementById('quota-buckets-grid').innerHTML = QUOTA_BUCKETS.map(b => `
-        <article class="glass-container bucket-card">
-          <div class="bucket-head">
-            <div>
-              <span class="quota-pill ${b.id}" style="margin-bottom:8px;">${b.badge}</span>
-              <h3 class="bucket-title">${b.title}</h3>
-              <div class="bucket-meter">${b.meter}</div>
+      const pillsEl = document.getElementById('quota-filter-pills');
+      if (pillsEl) {
+        const filters = [{ id: 'all', label: `All (${QUOTA_BUCKETS.length})` }, ...QUOTA_BUCKETS.map(b => ({ id: b.id, label: QUOTA_FILTER_LABELS[b.id] || b.badge }))];
+        pillsEl.innerHTML = filters.map(f => `
+          <button type="button" class="filter-pill ${activeQuotaFilter === f.id ? 'active' : ''}" onclick="setQuotaFilter('${f.id}')">${f.label}</button>
+        `).join('');
+      }
+
+      const visibleBuckets = activeQuotaFilter === 'all'
+        ? QUOTA_BUCKETS
+        : QUOTA_BUCKETS.filter(b => b.id === activeQuotaFilter);
+
+      document.getElementById('quota-buckets-grid').innerHTML = visibleBuckets.map(b => {
+        const mappedToolNames = TOOLS.filter(t => t.quotaClass === b.id).map(t => t.name);
+        const chips = Array.from(new Set([...mappedToolNames, ...b.tools]));
+
+        return `
+          <article class="glass-container bucket-card">
+            <div class="bucket-head">
+              <div>
+                <span class="quota-pill ${b.id}" style="margin-bottom:8px;">${b.badge}</span>
+                <h3 class="bucket-title">${b.title}</h3>
+                <div class="bucket-meter">${b.meter}</div>
+              </div>
             </div>
-          </div>
 
-          <div class="bucket-chips">
-            ${b.tools.map(t => `<span class="bucket-tool-chip">${t}</span>`).join('')}
-          </div>
+            <div class="bucket-chips">
+              ${chips.map(t => `<span class="bucket-tool-chip">${t}</span>`).join('')}
+            </div>
 
-          <div class="playbook-box">
-            <span class="kicker">Cap-Avoidance Playbook</span>
-            ${b.playbook}
-          </div>
-        </article>
-      `).join('');
+            ${b.howItMeters ? `
+              <div class="bucket-detail-box">
+                <span class="kicker">How It Meters</span>
+                ${b.howItMeters}
+              </div>
+            ` : ''}
+
+            ${b.perks ? `
+              <div class="bucket-detail-box">
+                <span class="kicker">Included Models &amp; Perks</span>
+                ${b.perks}
+              </div>
+            ` : ''}
+
+            <div class="playbook-box">
+              <span class="kicker">${b.id === 'q6' ? 'Cap-Avoidance &amp; Gotcha Note' : 'Cap-Avoidance Playbook'}</span>
+              ${b.playbook}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setQuotaFilter(filter) {
+      activeQuotaFilter = filter;
+      renderQuotaMap();
     }
 
     // =========================================================================
@@ -2715,5 +2815,11 @@
       }
     });
   </script>
+
+  <!-- Vercel Speed Insights (Static HTML) -->
+  <script>
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>
